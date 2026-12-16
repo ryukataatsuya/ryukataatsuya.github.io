@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaranNama - Saran Nama Anak</title>
+<meta name="claude:search" content="SaranNama adalah website saran nama anak dalam bahasa Indonesia. Pengunjung bisa mencari nama lewat arti, huruf awal, asal bahasa, agama, dan panjang nama, lalu menyimpan favorit, mengacak nama, mengecek arti nama, dan mencari nama dari tanggal lahir. Tampilannya krem, hangat, dan bergaya majalah. Nama lain: nama bayi, arti nama anak, generator nama.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;--bg:#FFF8F0;--ink:#2E2118;--peach:#E8A87C;--sage:#7A8B6F;--paper:#FFFDF9;--line:rgba(46,33,24,.14);--mut:#6E5D50;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1812;--ink:#F3E9DC;--sage:#9AAB8E;--paper:#2A2019;--line:rgba(243,233,220,.16);--mut:#BBA996}}
+:root[data-theme="dark"]{--bg:#1F1812;--ink:#F3E9DC;--sage:#9AAB8E;--paper:#2A2019;--line:rgba(243,233,220,.16);--mut:#BBA996}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:Fraunces,"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(1.7rem,4.6vw,2.5rem)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px dashed var(--line)}
+.logo{font:700 1.45rem Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo em{color:var(--sage);font-style:italic}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--peach);text-underline-offset:4px}
+.btn{font:inherit;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9rem}
+.btn.fill{background:var(--peach);border-color:var(--peach)}
+.btn.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.ini{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--peach);color:var(--ink);font:700 1rem Fraunces,Georgia,serif}
+main{overflow-x:hidden}
+section{max-width:1080px;margin:0 auto;padding:40px 18px;scroll-margin-top:72px}
+.hero{position:relative;padding-top:44px}
+h1{font-size:clamp(2.7rem,9vw,5.4rem);letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:400;position:relative;z-index:0}
+h1 em::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.1em;height:.26em;background:var(--peach);opacity:.5;border-radius:4px;transform:rotate(-1.2deg);z-index:-1}
+.lead{color:var(--mut);font-size:1.05rem;max-width:560px}
+.hint{font-size:.95rem;color:var(--sage);font-weight:500;margin:4px 0 0}
+.star{position:absolute;color:var(--sage);font-size:1.6rem;transform:rotate(12deg);pointer-events:none}
+.sticker{position:absolute;top:56px;right:18px;max-width:170px;background:var(--paper);border:1px dashed var(--peach);padding:12px 14px;transform:rotate(4deg);box-shadow:0 10px 18px -12px rgba(46,33,24,.5);font-size:.9rem;font-weight:500}
+@media (max-width:640px){.sticker{position:static;display:inline-block;margin:0 0 14px;transform:rotate(-2deg)}}
+.big{min-height:54px;font-size:1.05rem;margin:22px 0 14px;border-radius:999px;padding:14px 22px}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%}
+.big{border:1.5px solid var(--ink)}
+.letters{display:flex;flex-wrap:wrap;gap:6px}
+.letters button{min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.letters button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:0 12px 20px -18px rgba(46,33,24,.6);transform:rotate(var(--r,0deg));transition:transform .2s}
+.card:nth-child(3n+2){--r:-.7deg}
+.card:nth-child(3n){--r:.6deg}
+.card:hover{transform:rotate(0) translateY(-2px)}
+.card h3{font-size:1.65rem;margin:4px 0 6px}
+.card p{margin:0 0 12px;color:var(--mut)}
+.meta{font-size:.78rem;letter-spacing:.06em;color:var(--sage);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:14px}
+.tilt{transform:rotate(-1deg)}
+.slot{font:600 1.4rem Fraunces,Georgia,serif;margin:16px 0 0;min-height:2em;color:var(--sage)}
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.tcard{font:inherit;font-weight:600;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 10px;cursor:pointer;text-align:center}
+.tcard .ini{display:grid;margin:0 auto 8px;width:52px;height:52px;font-size:1.3rem}
+details{border-bottom:1px dashed var(--line);padding:14px 0}
+summary{cursor:pointer;font:600 1.1rem Fraunces,Georgia,serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--sage);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--mut);margin:.6em 0 0}
+footer{text-align:center;padding:34px 18px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:.92rem}
+footer .logo{display:block;margin:0 0 8px;text-align:center}
+footer a{color:var(--ink);margin:0 8px}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(31,24,18,.55);z-index:50}
+.modal.open{display:grid}
+.box{position:relative;width:100%;max-width:460px;max-height:88vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.box .stack{display:grid;gap:10px;margin:14px 0}
+.x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.7rem;color:var(--ink);cursor:pointer;line-height:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;pointer-events:none;z-index:60;font-size:.95rem}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){header.top{padding:10px 12px}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}nav a{white-space:nowrap}section{padding:32px 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="#beranda">Saran<em>Nama</em></a>
+<nav><a href="#beranda">Beranda</a><a href="#generator">Generator</a><a href="#trending">Trending</a><a href="#favorit">Favorit <span id="fc">0</span></a></nav>
+<button class="btn sm" id="who"><span class="ini" id="av">?</span><span id="wn">Daftar / Masuk</span></button>
+</header>
+<main>
+<section id="beranda" class="hero">
+<span class="star" style="top:26px;left:4px">✦</span>
+<span class="star" style="top:120px;right:30px;font-size:1rem">✦</span>
+<div class="sticker">Gratis. Nggak usah pusing.</div>
+<h1>Namanya siapa <em>nanti?</em></h1>
+<p class="lead">Bukan cuma nama bagus, tapi nama yang ada artinya.</p>
+<p class="hint">Bingung nyari nama? Santai, cari di sini aja.</p>
+<input id="s" class="big" type="search" placeholder="Cari nama / arti... misal: pemberani, rezeki, cantik" aria-label="Cari nama atau arti">
+<div id="lets" class="letters"></div>
+<div class="filters">
+<select id="fg" aria-label="Jenis kelamin"><option value="Semua">Semua jenis kelamin</option><option value="L">Cowok</option><option value="P">Cewek</option><option value="U">Unisex</option></select>
+<select id="flg" aria-label="Asal bahasa"></select>
+<select id="frl" aria-label="Agama"><option>Semua</option><option>Islam</option><option>Kristen</option><option>Hindu</option><option>Budha</option><option>Katolik</option></select>
+<select id="fpj" aria-label="Panjang nama"><option>Semua</option><option>Pendek</option><option>Sedang</option><option>Panjang</option></select>
+</div>
+<p class="lead" id="cnt"></p>
+<h2>Ini nih yang cocok</h2>
+<div id="grid" class="grid"></div>
+</section>
+
+<section id="generator">
+<h2>Nggak usah pusing, biar kami yang kocok</h2>
+<p class="lead">Pilih yang penting aja, sisanya biar acak.</p>
+<div class="panel">
+<div class="filters">
+<select id="gg" aria-label="Cowok atau cewek"><option value="">Cowok / Cewek</option><option value="L">Cowok</option><option value="P">Cewek</option><option value="U">Unisex</option></select>
+<select id="gl" aria-label="Asal bahasa"></select>
+<select id="ga" aria-label="Arti"><option value="">Arti</option><option value="berani">Berani</option><option value="cahaya">Cahaya</option><option value="tenang">Tenang</option><option value="cerdas">Cerdas</option><option value="hangat">Hangat</option><option value="kuat">Kuat</option><option value="lembut">Lembut</option><option value="ceria">Ceria</option><option value="rezeki">Rezeki</option><option value="cantik">Cantik</option></select>
+<select id="gh" aria-label="Huruf depan"></select>
+</div>
+<div class="acts"><button class="btn fill" id="genBtn">Generate</button><button class="btn" id="reBtn">Acak Lagi</button></div>
+<p class="slot" id="slot">Pilih filter, lalu pencet Generate.</p>
+</div>
+<div id="gres" class="grid"></div>
+</section>
+
+<section id="kombinasi">
+<h2>Coba gabungin, pas nggak?</h2>
+<p class="lead">Pilih depan, tengah, dan belakang. Hasilnya langsung muncul.</p>
+<div class="panel">
+<div class="filters">
+<select id="kd" aria-label="Nama depan"></select>
+<select id="kt" aria-label="Nama tengah"></select>
+<select id="kb" aria-label="Nama belakang"></select>
+</div>
+<div class="acts"><button class="btn" id="kBtn">Coba Kombinasi Lain</button></div>
+<div id="kres" style="margin-top:14px"></div>
+</div>
+</section>
+
+<section id="cek">
+<h2>Udah punya nama? Cek artinya di sini.</h2>
+<div class="row"><input id="ck" placeholder="Ketik nama, misal: Kayla" aria-label="Nama yang mau dicek"><button class="btn fill" id="ckBtn">Cek</button></div>
+<div id="ckr" style="margin-top:14px"></div>
+</section>
+
+<section id="zodiak">
+<h2>Lahir bulan apa? Kita cocokin sama zodiaknya.</h2>
+<div class="panel tilt">
+<label>Tanggal lahir<input id="tl" type="date" style="margin-top:6px"></label>
+<div id="zr" style="margin-top:16px"></div>
+</div>
+</section>
+
+<section id="trending">
+<h2>Lagi banyak dicari</h2>
+<p class="lead">Pilihan kurasi dari database kami.</p>
+<div id="tr" class="tr"></div>
+</section>
+
+<section id="favorit">
+<h2>Favorit kamu</h2>
+<div id="favs" class="grid"></div>
+<div id="cmpBox"></div>
+</section>
+
+<section id="faq">
+<h2>Pertanyaan yang sering muncul</h2>
+<details><summary>Apakah gratis?</summary><p>Gratis. Nggak ada biaya tersembunyi, nggak perlu bayar buat lihat arti nama.</p></details>
+<details><summary>Apakah artinya akurat?</summary><p>Nama dari bahasa Arab, Sansekerta, atau Jawa diambil dari makna katanya. Nama gabungan atau karangan lebih ke harapan, jadi anggap sebagai gambaran, bukan arti baku.</p></details>
+<details><summary>Bisa dipakai untuk nama RP / samaran?</summary><p>Bisa buat nama karakter roleplay, nama samaran, atau sekadar inspirasi. Untuk dokumen resmi, cek lagi aturan pencatatan sipil di daerahmu.</p></details>
+<details><summary>Data saya aman?</summary><p>Favorit dan data login cuma disimpan di browser kamu. Nggak ada server kami yang nyimpen. Login di sini masih dummy, jadi cuma buat tampilan.</p></details>
+</section>
+</main>
+
+<footer>
+<div class="logo">SaranNama</div>
+<p>Dibikin di Bandung, buat calon orang tua yang lagi bingung nyari nama.</p>
+<p><a href="#">Tentang</a><a href="#">Kebijakan Privasi</a><a href="#">Kontak</a></p>
+<p>© 2026 SaranNama</p>
+</footer>
+
+<div class="modal" id="mLogin"><div class="box">
+<h3>Masuk / Daftar</h3>
+<p class="lead">Ini cuma tampilan dummy. Data disimpan di browser kamu aja.</p>
+<div class="stack"><input id="lnName" placeholder="Nama panggilan"><input id="lnMail" type="email" placeholder="Email"><input id="lnPass" type="password" placeholder="Kata sandi"></div>
+<div class="acts"><button class="btn fill" id="lnGo">Masuk</button><button class="btn" id="lnOut" hidden>Keluar</button><button class="btn" data-close>Tutup</button></div>
+</div></div>
+
+<div class="modal" id="mDet"><div class="box" id="detBox"></div></div>
+<div id="toast"></div>
+
+<script>
+const D=[
+["Muhammad Arka Pratama","L","Arab","Islam","Maknanya: yang terpuji, bersinar seperti matahari, dan jadi yang pertama.","berani, pemimpin"],
+["Arka Pradana Maheswara","L","Sansekerta","Hindu","Artinya matahari yang utama, dan Maheswara itu sebutan untuk Yang Maha Agung.","kuat, pemimpin"],
+["Anandika Elvanza","L","Sansekerta","Umum","Kalo digabung jadi: kebahagiaan yang tumbuh besar dan bersinar.","ceria, hangat"],
+["Aliano Grenald Jivano","L","Inggris","Umum","Harapannya: hidup yang penuh semangat dan selalu bergerak maju.","ceria, berani"],
+["Brian Arielanda Renandy","L","Inggris","Kristen","Maknanya: mulia dan kuat seperti singa, dengan hati yang lapang.","berani, adil"],
+["Devin Herinza Erlinvio","L","Inggris","Umum","Artinya penyair yang bijak dan teliti dalam bertutur.","teliti, adil"],
+["Erlan Harmazha Gemilang","L","Sansekerta","Hindu","Kalo digabung jadi: cahaya yang gemilang dan penuh harmoni.","cerdas, hangat"],
+["Geryan Attala Marhandra","L","Arab","Islam","Harapannya: anak yang kuat dan tangguh, selalu tahu jalan pulang.","tekun, kuat"],
+["Ravendra Alzano Praditya","L","Sansekerta","Hindu","Artinya raja matahari yang gagah dan bersinar.","pemimpin, berani"],
+["Elvano Ghifary Aditya","L","Sansekerta","Umum","Maknanya: matahari yang lembut, bersinar untuk banyak orang.","lembut, hangat"],
+["Kenzo Alfarezi Pramudya","L","Jepang","Umum","Kenzo berarti sehat dan kuat, Pramudya berarti yang utama dan bijak.","kuat, cerdas"],
+["Bimo Ardiansyah Mahendra","L","Sansekerta","Hindu","Bimo itu sosok Bima yang kuat, Mahendra artinya raja besar.","kuat, berani"],
+["Raka Pramudya Angkasa","L","Sansekerta","Hindu","Raka berarti bulan purnama, Angkasa itu langit yang luas.","tenang, lembut"],
+["Axel","L","Inggris","Umum","Artinya ayah yang damai.","tenang, adil"],
+["Kenzo","L","Jepang","Umum","Maknanya: sehat, kuat, dan membangun hal yang baik.","kuat, teliti"],
+["Ezra","U","Inggris","Kristen","Artinya penolong yang setia dan bisa diandalkan.","hangat, lembut"],
+["Milo","L","Inggris","Umum","Harapannya: si ceria yang gampang disayang semua orang.","ceria, hangat"],
+["Arka","L","Sansekerta","Hindu","Artinya matahari, sinar yang hangat dan menerangi.","hangat, pemimpin"],
+["Bimo","L","Sansekerta","Hindu","Maknanya: kuat dan tegas seperti Bima sang ksatria.","kuat, berani"],
+["Elang","L","Sunda","Umum","Artinya burung elang, lambang pengamat yang tajam dan pemberani.","mandiri, teliti"],
+["Aurellia Windana Janisa","P","Inggris","Umum","Kalo digabung jadi: cahaya emas yang dibawa angin yang lembut.","lembut, ceria"],
+["Hazellynn Samantha","P","Inggris","Kristen","Hazel itu pohon yang bijak, Samantha artinya pendengar yang baik.","tenang, teliti"],
+["Elodye Gallerynn","P","Inggris","Umum","Harapannya: gadis lembut yang punya dunia sendiri penuh warna.","lembut, cerdas"],
+["Maureen Alzeera","P","Inggris","Katolik","Maknanya: dari Maria, yang dicintai dan bercahaya.","hangat, lembut"],
+["Abigail Jasmine","P","Inggris","Kristen","Abigail artinya ayah bersukacita, Jasmine itu bunga melati yang harum.","ceria, lembut"],
+["Valencia Nathania","P","Inggris","Kristen","Valencia berarti kuat dan sehat, Nathania itu rezeki pemberian Tuhan.","kuat, adil"],
+["Zevanya Queena Anantasia","P","Arab","Islam","Kalo digabung jadi: ratu yang abadi dan selalu dicintai.","pemimpin, kuat"],
+["Karen Alessia Cestaro","P","Inggris","Katolik","Karen itu murni, Alessia itu pelindung yang setia.","adil, teliti"],
+["Anastasya Bumi Semesta","P","Inggris","Umum","Maknanya: kebangkitan yang tumbuh dari bumi dan semesta.","tekun, mandiri"],
+["Aurellia","P","Inggris","Umum","Artinya cahaya keemasan yang hangat.","ceria, hangat"],
+["Kayla","P","Inggris","Umum","Harapannya: gadis yang cantik dan berbakat, sederhana tapi menawan.","ceria, cerdas"],
+["Aurel","P","Inggris","Umum","Artinya emas, yang berkilau dan berharga.","tekun, ceria"],
+["Kalea","P","Inggris","Umum","Maknanya: cerah dan ceria, sinar yang membuat suasana hangat.","ceria, cerdas"],
+["Naura","P","Arab","Islam","Maknanya: cahaya yang lembut, dari kata nur.","lembut, teliti"],
+["Celestine","P","Inggris","Kristen","Artinya surgawi, yang berasal dari langit.","tenang, lembut"],
+["Seraphina","P","Inggris","Kristen","Kalo digabung jadi: malaikat yang bercahaya dan penuh kasih.","hangat, lembut"],
+["Vivienne","P","Inggris","Umum","Harapannya: gadis yang hidup penuh energi dan semangat.","ceria, berani"],
+["Callista","P","Inggris","Umum","Maknanya: yang paling indah, cantik di setiap sisi.","adil, ceria"]
+];
+const $=i=>document.getElementById(i);
+const LANG=["Arab","Jawa","Sunda","Sansekerta","Inggris","Korea","Jepang"];
+const GN={L:"Cowok",P:"Cewek",U:"Unisex"};
+const MO=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const Z=[[1,19,"Capricorn","tekun"],[2,18,"Aquarius","mandiri"],[3,20,"Pisces","lembut"],[4,19,"Aries","berani"],[5,20,"Taurus","tenang"],[6,20,"Gemini","cerdas"],[7,22,"Cancer","hangat"],[8,22,"Leo","pemimpin"],[9,22,"Virgo","teliti"],[10,22,"Libra","adil"],[11,21,"Scorpio","kuat"],[12,21,"Sagitarius","ceria"]];
+const CK={d:[["Muhammad","terpuji"],["Aurel","emas"],["Naura","cahaya"],["Kenzo","sehat dan kuat"],["Callista","paling indah"],["Ezra","penolong"],["Raka","bulan purnama"],["Vivienne","hidup"]],t:[["Arka","matahari"],["Pradana","utama"],["Janisa","pemberian"],["Windana","angin"],["Gemilang","cemerlang"],["Samantha","pendengar"],["Nathania","karunia"]],b:[["Pratama","yang pertama"],["Maheswara","Yang Maha Agung"],["Angkasa","langit luas"],["Queena","ratu"],["Jasmine","melati"],["Celestine","surgawi"]]};
+const WM={};[...CK.d,...CK.t,...CK.b].forEach(w=>WM[w[0]]=w[1]);
+const TR=["Arka Pradana Maheswara","Naura","Kayla","Axel","Callista","Elang"];
+const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},r(k){try{localStorage.removeItem(k)}catch(e){}}};
+let favs=LS.g("sn_fav",[]),user=LS.g("sn_user",null),LET="Semua",genRes=[],busy=false,tt;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const find=n=>D.find(d=>d[0]===n);
+const lenOf=n=>{const c=n.replace(/ /g,"").length;return c<=8?"Pendek":c<=14?"Sedang":"Panjang"};
+const wa=d=>"https://wa.me/?text="+encodeURIComponent("Sayang, gimana kalau anak kita namanya "+d[0]+"? "+d[4]);
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function legacyCopy(t){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast("Tersalin: "+t)}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Tersalin: "+t),()=>legacyCopy(t))}else legacyCopy(t)}
+
+function cardHTML(d,x=""){return `<article class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><div class="acts"><button class="btn sm${favs.includes(d[0])?" on":""}" data-a="love" data-n="${d[0]}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${d[0]}">Salin</button><button class="btn sm" data-a="det" data-n="${d[0]}">Detail</button>${x}</div></article>`}
+
+function list(){const q=$("s").value.trim().toLowerCase(),g=$("fg").value,lg=$("flg").value,rl=$("frl").value,pj=$("fpj").value;return D.filter(d=>(!q||(d[0]+" "+d[4]+" "+d[5]).toLowerCase().includes(q))&&(LET==="Semua"||d[0][0]===LET)&&(g==="Semua"||d[1]===g)&&(lg==="Semua"||d[2]===lg)&&(rl==="Semua"||d[3]===rl||d[3]==="Umum")&&(pj==="Semua"||lenOf(d[0])===pj))}
+function drawList(){const r=list();$("cnt").textContent=r.length+" nama ketemu";$("grid").innerHTML=r.length?r.map(d=>cardHTML(d)).join(""):'<p class="lead">Belum ada yang cocok. Coba kurangi filternya.</p>'}
+function drawGen(){$("gres").innerHTML=genRes.map(d=>cardHTML(d)).join("")}
+function drawFav(){const fv=favs.map(find).filter(Boolean);$("fc").textContent=fv.length;$("favs").innerHTML=fv.length?fv.map(d=>cardHTML(d,`<a class="btn sm fill" target="_blank" rel="noopener" href="${wa(d)}">Kirim ke Pasangan</a>`)).join(""):'<p class="lead">Belum ada favorit. Pencet Love di nama yang kamu suka.</p>';$("cmpBox").innerHTML=fv.length>1?`<h3 style="margin:28px 0 10px">Bandingkan dua nama</h3><div class="filters"><select id="c1">${fv.map(d=>`<option>${d[0]}</option>`).join("")}</select><select id="c2">${fv.map((d,i)=>`<option${i===1?" selected":""}>${d[0]}</option>`).join("")}</select></div><div id="cmp" class="grid"></div>`:"";if(fv.length>1)cmpShow()}
+function cmpShow(){const a=find($("c1").value),b=find($("c2").value);$("cmp").innerHTML=[a,b].map(d=>`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`).join("")}
+function openDet(n){const d=find(n);if(!d)return;const mirip=D.filter(x=>x!==d&&x[0][0]===d[0][0]).slice(0,3).map(x=>x[0]).join(", ")||"belum ada";$("detBox").innerHTML=`<button class="x" data-close aria-label="Tutup">×</button><div class="meta">${GN[d[1]]} · ${d[2]} · Cocok untuk agama: ${d[3]}</div><h2 style="margin-top:6px">${d[0]}</h2><p><b>Arti.</b> ${d[4]}</p><p><b>Asal bahasa.</b> ${d[2]}</p><p><b>Sifat.</b> ${d[5]}</p><p><b>Nama mirip.</b> ${mirip}</p><div class="acts"><button class="btn sm${favs.includes(n)?" on":""}" data-a="love" data-n="${n}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${n}">Salin</button></div>`;$("mDet").classList.add("open")}
+function refresh(){drawList();drawGen();drawFav()}
+function act(a,n){if(a==="love"){favs=favs.includes(n)?favs.filter(x=>x!==n):favs.concat(n);LS.s("sn_fav",favs);toast(favs.includes(n)?"Masuk favorit":"Dihapus dari favorit");refresh()}else if(a==="copy")copy(n);else if(a==="det")openDet(n)}
+
+function gen(){const g=$("gg").value,lg=$("gl").value,a=$("ga").value,h=$("gh").value;const sc=d=>[g&&d[1]===g,lg&&d[2]===lg,a&&(d[4]+" "+d[5]).toLowerCase().includes(a),h&&d[0][0]===h].filter(Boolean).length;genRes=shuffle(D).sort((x,y)=>sc(y)-sc(x)).slice(0,10);drawGen()}
+function go(){if(busy)return;busy=true;const s=$("slot");let t=0;const iv=setInterval(()=>{s.textContent=D[Math.floor(Math.random()*D.length)][0];if(++t>=14){clearInterval(iv);gen();s.textContent="Nih, "+genRes.length+" nama buat kamu.";busy=false}},60)}
+
+function kom(){const d=$("kd").value,t=$("kt").value,b=$("kb").value;if(!d||!t||!b){$("kres").innerHTML='<p class="lead">Pilih ketiga kolomnya dulu ya.</p>';return}$("kres").innerHTML=`<div class="card"><div class="meta">Hasil gabungan</div><h3>${d} ${t} ${b}</h3><p>Kalo digabung jadi: ${WM[d]}, ${WM[t]}, lalu ${WM[b]}. Coba dibaca keras-keras dulu, biar kerasa cocok atau nggak.</p></div>`}
+function komAcak(){["kd","kt","kb"].forEach((id,i)=>{const arr=[CK.d,CK.t,CK.b][i];$(id).value=arr[Math.floor(Math.random()*arr.length)][0]});kom()}
+
+function cek(){const q=$("ck").value.trim().toLowerCase(),r=$("ckr");if(!q){r.textContent="Ketik dulu namanya ya.";return}const d=D.find(x=>x[0].toLowerCase()===q)||D.find(x=>x[0].toLowerCase().split(" ").includes(q));if(!d){r.textContent="Nama itu belum ada di database SaranNama. Coba nama lain, atau pakai kolom pencarian di atas.";return}r.innerHTML=`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`}
+
+function zod(){const v=$("tl").value,r=$("zr");if(!v){r.innerHTML="";return}const[,mo,dy]=v.split("-").map(Number);const z=Z.find(x=>mo<x[0]||(mo===x[0]&&dy<=x[1]))||Z[0];const rec=shuffle(D.filter(d=>d[5].includes(z[3]))).concat(shuffle(D.filter(d=>!d[5].includes(z[3])))).slice(0,6);r.innerHTML=`<p>Anak lahir ${MO[mo-1]}, <b>${z[2]}</b>. Cocoknya nama yang artinya <b>${z[3]}</b>.</p><div class="grid">${rec.map(d=>cardHTML(d)).join("")}</div>`}
+
+function drawUser(){$("wn").textContent=user?user.n:"Daftar / Masuk";$("av").textContent=user?user.n[0].toUpperCase():"?"}
+
+$("lets").innerHTML=["Semua",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((x,i)=>`<button data-l="${x}"${i?"":' class="on"'}>${x}</button>`).join("");
+$("flg").innerHTML='<option>Semua</option>'+LANG.map(x=>`<option>${x}</option>`).join("");
+$("gl").innerHTML='<option value="">Semua</option>'+LANG.map(x=>`<option>${x}</option>`).join("");
+$("gh").innerHTML='<option value="">Semua</option>'+[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(x=>`<option>${x}</option>`).join("");
+["kd","kt","kb"].forEach((id,i)=>$(id).innerHTML=`<option value="">${["Depan","Tengah","Belakang"][i]}</option>`+[CK.d,CK.t,CK.b][i].map(w=>`<option>${w[0]}</option>`).join(""));
+$("tr").innerHTML=TR.map(n=>`<button class="tcard" data-a="det" data-n="${n}"><span class="ini">${n[0]}</span>${n}</button>`).join("");
+
+document.addEventListener("click",e=>{const m=e.target.closest(".modal");if(m&&(e.target===m||e.target.hasAttribute("data-close"))){m.classList.remove("open");return}const a=e.target.closest("[data-a]");if(a){act(a.dataset.a,a.dataset.n);return}const l=e.target.closest("[data-l]");if(l){LET=l.dataset.l;document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b===l));drawList()}});
+document.addEventListener("change",e=>{if(e.target.id==="c1"||e.target.id==="c2")cmpShow()});
+$("s").addEventListener("input",drawList);
+["fg","flg","frl","fpj"].forEach(i=>$(i).addEventListener("change",drawList));
+$("genBtn").onclick=go;$("reBtn").onclick=go;
+["kd","kt","kb"].forEach(i=>$(i).addEventListener("change",kom));
+$("kBtn").onclick=komAcak;
+$("ckBtn").onclick=cek;$("ck").addEventListener("keydown",e=>{if(e.key==="Enter")cek()});
+$("tl").addEventListener("change",zod);
+$("who").onclick=()=>{$("lnOut").hidden=!user;$("mLogin").classList.add("open")};
+$("lnGo").onclick=()=>{const n=$("lnName").value.trim();if(!n){toast("Isi nama panggilan dulu ya");return}user={n:n,e:$("lnMail").value.trim()};LS.s("sn_user",user);drawUser();$("mLogin").classList.remove("open");toast("Halo, "+n+"!")};
+$("lnOut").onclick=()=>{user=null;LS.r("sn_user");drawUser();$("mLogin").classList.remove("open");toast("Kamu sudah keluar")};
+
+drawList();drawFav();drawUser();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ Kalo lu lagi bingung namain anak, adek, karakter RP, atau kucing lu, coba aja di
 
 ---
 
-## Isinya apa aja?
+## Isinya
 
 - Cari nama, ketik langsung muncul
 - Filter cewek / cowok
@@ -21,11 +21,11 @@ Kalo lu lagi bingung namain anak, adek, karakter RP, atau kucing lu, coba aja di
 
 Datanya udah ratusan, dan bakal terus gue tambahin kalo nemu yang bagus.
 
-## Dibikin pake apa?
+## Dibikin pake
 
 Cuma HTML, CSS, sama JavaScript doang. Nggak pake framework apa-apa, biar enteng dibuka di HP kentang juga.
 
-## Cara jalanin di laptop
+## jalanin
 
 ```bash
 git clone https://github.com/ryukataatsuya/ryukataatsuya.github.io.git

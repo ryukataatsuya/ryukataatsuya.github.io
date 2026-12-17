@@ -139,6 +139,10 @@ const Z=[[1,19,"Capricorn","tekun"],[2,18,"Aquarius","mandiri"],[3,20,"Pisces","
 const CK={d:[["Muhammad","terpuji"],["Aurel","emas"],["Naura","cahaya"],["Kenzo","sehat dan kuat"],["Callista","paling indah"],["Ezra","penolong"],["Raka","bulan purnama"],["Vivienne","hidup"]],t:[["Arka","matahari"],["Pradana","utama"],["Janisa","pemberian"],["Windana","angin"],["Gemilang","cemerlang"],["Samantha","pendengar"],["Nathania","karunia"]],b:[["Pratama","yang pertama"],["Maheswara","Yang Maha Agung"],["Angkasa","langit luas"],["Queena","ratu"],["Jasmine","melati"],["Celestine","surgawi"]]};
 const WM={};[...CK.d,...CK.t,...CK.b].forEach(w=>WM[w[0]]=w[1]);
 const TR=["Arka Pradana Maheswara","Naura","Kayla","Axel","Callista","Elang"];
+const escA=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const SF=[".",",&lt;3","?!","!...","?",":)","¡"];
+const sfx=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;return SF[Math.abs(h)%SF.length]};
+const nmHTML=n=>`<span class="dsh">—</span> <span class="nmt">${escA(n)}</span><span class="sfx">${sfx(n)}</span>`;
 const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},r(k){try{localStorage.removeItem(k)}catch(e){}}};
 let favs=LS.g("sn_fav",[]),user=LS.g("sn_user",null),LET="Semua",genRes=[],busy=false,tt;
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
@@ -147,27 +151,28 @@ const lenOf=n=>{const c=n.replace(/ /g,"").length;return c<=8?"Pendek":c<=14?"Se
 const wa=d=>"https://wa.me/?text="+encodeURIComponent("Sayang, gimana kalau anak kita namanya "+d[0]+"? "+d[4]);
 
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
-function legacyCopy(t){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast("Tersalin: "+t)}
-function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Tersalin: "+t),()=>legacyCopy(t))}else legacyCopy(t)}
+function legacyCopy(t){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();if(ok)toast("Tersalin: "+t);else manualCopy(t)}
+function manualCopy(t){$("cpyTxt").value=t;$("mCopy").classList.add("open");setTimeout(()=>{$("cpyTxt").focus();$("cpyTxt").select()},50)}
+function copy(t){bumpTrend(t,"c",1);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Tersalin: "+t),()=>legacyCopy(t))}else legacyCopy(t)}
 
-function cardHTML(d,x=""){return `<article class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><div class="acts"><button class="btn sm${favs.includes(d[0])?" on":""}" data-a="love" data-n="${d[0]}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${d[0]}">Salin</button><button class="btn sm" data-a="det" data-n="${d[0]}">Detail</button>${x}</div></article>`}
+function cardHTML(d,x=""){return `<article class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${nmHTML(d[0])}</h3><p>${d[4]}</p><div class="acts"><button class="btn sm${favs.includes(d[0])?" on":""}" data-a="love" data-n="${d[0]}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${d[0]}">Salin</button><button class="btn sm" data-a="det" data-n="${d[0]}">Detail</button>${x}</div></article>`}
 
 function list(){const q=$("s").value.trim().toLowerCase(),g=$("fg").value,lg=$("flg").value,rl=$("frl").value,pj=$("fpj").value;return D.filter(d=>(!q||(d[0]+" "+d[4]+" "+d[5]).toLowerCase().includes(q))&&(LET==="Semua"||d[0][0]===LET)&&(g==="Semua"||d[1]===g)&&(lg==="Semua"||d[2]===lg)&&(rl==="Semua"||d[3]===rl||d[3]==="Umum")&&(pj==="Semua"||lenOf(d[0])===pj)).sort((a,b)=>a[0].localeCompare(b[0],"id"))}
 function drawList(){const r=list();$("cnt").textContent=(LET==="Semua"?"Semua nama":"Nama awalan "+LET)+": "+r.length+" nama";$("grid").innerHTML=r.length?r.map(d=>cardHTML(d)).join(""):'<p class="lead">Belum ada yang cocok. Coba kurangi filternya.</p>'}
 function drawGen(){$("gres").innerHTML=genRes.map(d=>cardHTML(d)).join("")}
-function drawFav(){const fv=favs.map(find).filter(Boolean);$("fc").textContent=fv.length;$("favs").innerHTML=fv.length?fv.map(d=>cardHTML(d,`<a class="btn sm fill" target="_blank" rel="noopener" href="${wa(d)}">Kirim ke Pasangan</a>`)).join(""):'<p class="lead">Belum ada favorit. Pencet Love di nama yang kamu suka.</p>';$("cmpBox").innerHTML=fv.length>1?`<h3 style="margin:28px 0 10px">Bandingkan dua nama</h3><div class="filters"><select id="c1">${fv.map(d=>`<option>${d[0]}</option>`).join("")}</select><select id="c2">${fv.map((d,i)=>`<option${i===1?" selected":""}>${d[0]}</option>`).join("")}</select></div><div id="cmp" class="grid"></div>`:"";if(fv.length>1)cmpShow()}
-function cmpShow(){const a=find($("c1").value),b=find($("c2").value);$("cmp").innerHTML=[a,b].map(d=>`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`).join("")}
-function openDet(n){const d=find(n);if(!d)return;const mirip=D.filter(x=>x!==d&&x[0][0]===d[0][0]).slice(0,3).map(x=>x[0]).join(", ")||"belum ada";$("detBox").innerHTML=`<button class="x" data-close aria-label="Tutup">×</button><div class="meta">${GN[d[1]]} · ${d[2]} · Cocok untuk agama: ${d[3]}</div><h2 style="margin-top:6px">${d[0]}</h2><p><b>Arti.</b> ${d[4]}</p><p><b>Asal bahasa.</b> ${d[2]}</p><p><b>Sifat.</b> ${d[5]}</p><p><b>Nama mirip.</b> ${mirip}</p><div class="acts"><button class="btn sm${favs.includes(n)?" on":""}" data-a="love" data-n="${n}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${n}">Salin</button></div>`;$("mDet").classList.add("open")}
+function drawFav(){const fv=favs.map(find).filter(Boolean);$("fc").textContent=fv.length;$("favs").innerHTML=fv.length?fv.map(d=>cardHTML(d,`<a class="btn sm fill" target="_blank" rel="noopener" href="${wa(d)}">Kirim ke Pasangan</a>`)).join(""):'<p class="lead">Belum ada favorit. Pencet Love di nama yang kamu suka.</p>';$("cmpBox").innerHTML=fv.length>1?`<h3 style="margin:28px 0 10px">Bandingkan dua nama</h3><div class="filters"><select id="c1">${fv.map(d=>`<option value="${d[0]}">— ${d[0]}</option>`).join("")}</select><select id="c2">${fv.map((d,i)=>`<option value="${d[0]}"${i===1?" selected":""}>— ${d[0]}</option>`).join("")}</select></div><div id="cmp" class="grid"></div>`:"";if(fv.length>1)cmpShow()}
+function cmpShow(){const a=find($("c1").value),b=find($("c2").value);$("cmp").innerHTML=[a,b].map(d=>`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${nmHTML(d[0])}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`).join("")}
+function openDet(n){const d=find(n);if(!d)return;const mirip=D.filter(x=>x!==d&&x[0][0]===d[0][0]).slice(0,3).map(x=>nmHTML(x[0])).join(" ")||"belum ada";$("detBox").innerHTML=`<button class="x" data-close aria-label="Tutup">×</button><div class="meta">${GN[d[1]]} · ${d[2]} · Cocok untuk agama: ${d[3]}</div><h2 style="margin-top:6px">${nmHTML(d[0])}</h2><p><b>Arti.</b> ${d[4]}</p><p><b>Asal bahasa.</b> ${d[2]}</p><p><b>Sifat.</b> ${d[5]}</p><p><b>Nama mirip.</b> ${mirip}</p><div class="acts"><button class="btn sm${favs.includes(n)?" on":""}" data-a="love" data-n="${n}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${n}">Salin</button></div>`;$("mDet").classList.add("open")}
 function refresh(){drawList();drawGen();drawFav()}
-function act(a,n){if(a==="love"){favs=favs.includes(n)?favs.filter(x=>x!==n):favs.concat(n);LS.s("sn_fav",favs);toast(favs.includes(n)?"Masuk favorit":"Dihapus dari favorit");refresh()}else if(a==="copy")copy(n);else if(a==="det")openDet(n)}
+function act(a,n){if(a==="love"){bumpTrend(n,"f",favs.includes(n)?-1:1);favs=favs.includes(n)?favs.filter(x=>x!==n):favs.concat(n);LS.s("sn_fav",favs);toast(favs.includes(n)?"Masuk favorit":"Dihapus dari favorit");refresh()}else if(a==="copy")copy(n);else if(a==="det")openDet(n)}
 
 function gen(){const g=$("gg").value,lg=$("gl").value,a=$("ga").value,h=$("gh").value;const sc=d=>[g&&d[1]===g,lg&&d[2]===lg,a&&(d[4]+" "+d[5]).toLowerCase().includes(a),h&&d[0][0]===h].filter(Boolean).length;genRes=shuffle(D).sort((x,y)=>sc(y)-sc(x)).slice(0,10);drawGen()}
 function go(){if(busy)return;busy=true;const s=$("slot");let t=0;const iv=setInterval(()=>{s.textContent=D[Math.floor(Math.random()*D.length)][0];if(++t>=14){clearInterval(iv);gen();s.textContent="Nih, "+genRes.length+" nama buat kamu.";busy=false}},60)}
 
-function kom(){const d=$("kd").value,t=$("kt").value,b=$("kb").value;if(!d||!t||!b){$("kres").innerHTML='<p class="lead">Pilih ketiga kolomnya dulu ya.</p>';return}$("kres").innerHTML=`<div class="card"><div class="meta">Hasil gabungan</div><h3>${d} ${t} ${b}</h3><p>Kalo digabung jadi: ${WM[d]}, ${WM[t]}, lalu ${WM[b]}. Coba dibaca keras-keras dulu, biar kerasa cocok atau nggak.</p></div>`}
+function kom(){const d=$("kd").value,t=$("kt").value,b=$("kb").value;if(!d||!t||!b){$("kres").innerHTML='<p class="lead">Pilih ketiga kolomnya dulu ya.</p>';return}$("kres").innerHTML=`<div class="card"><div class="meta">Hasil gabungan</div><h3>${nmHTML(d+" "+t+" "+b)}</h3><p>Kalo digabung jadi: ${WM[d]}, ${WM[t]}, lalu ${WM[b]}. Coba dibaca keras-keras dulu, biar kerasa cocok atau nggak.</p></div>`}
 function komAcak(){["kd","kt","kb"].forEach((id,i)=>{const arr=[CK.d,CK.t,CK.b][i];$(id).value=arr[Math.floor(Math.random()*arr.length)][0]});kom()}
 
-function cek(){const q=$("ck").value.trim().toLowerCase(),r=$("ckr");if(!q){r.textContent="Ketik dulu namanya ya.";return}const d=D.find(x=>x[0].toLowerCase()===q)||D.find(x=>x[0].toLowerCase().split(" ").includes(q));if(!d){r.textContent="Nama itu belum ada di database SaranNama. Coba nama lain, atau pakai kolom pencarian di atas.";return}r.innerHTML=`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`}
+function cek(){const q=$("ck").value.trim().toLowerCase(),r=$("ckr");if(!q){r.textContent="Ketik dulu namanya ya.";return}const d=D.find(x=>x[0].toLowerCase()===q)||D.find(x=>x[0].toLowerCase().split(" ").includes(q));if(!d){r.textContent="Nama itu belum ada di database SaranNama. Coba nama lain, atau pakai kolom pencarian di atas.";return}r.innerHTML=`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${nmHTML(d[0])}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`}
 
 function zod(){const v=$("tl").value,r=$("zr");if(!v){r.innerHTML="";return}const[,mo,dy]=v.split("-").map(Number);const z=Z.find(x=>mo<x[0]||(mo===x[0]&&dy<=x[1]))||Z[0];const rec=shuffle(D.filter(d=>d[5].includes(z[3]))).concat(shuffle(D.filter(d=>!d[5].includes(z[3])))).slice(0,6);r.innerHTML=`<p>Anak lahir ${MO[mo-1]}, <b>${z[2]}</b>. Cocoknya nama yang artinya <b>${z[3]}</b>.</p><div class="grid">${rec.map(d=>cardHTML(d)).join("")}</div>`}
 
@@ -178,7 +183,7 @@ $("flg").innerHTML='<option>Semua</option>'+LANG.map(x=>`<option>${x}</option>`)
 $("gl").innerHTML='<option value="">Semua</option>'+LANG.map(x=>`<option>${x}</option>`).join("");
 $("gh").innerHTML='<option value="">Semua</option>'+[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(x=>`<option>${x}</option>`).join("");
 ["kd","kt","kb"].forEach((id,i)=>$(id).innerHTML=`<option value="">${["Depan","Tengah","Belakang"][i]}</option>`+[CK.d,CK.t,CK.b][i].map(w=>`<option>${w[0]}</option>`).join(""));
-$("tr").innerHTML=TR.map(n=>`<button class="tcard" data-a="det" data-n="${n}"><span class="ini">${n[0]}</span>${n}</button>`).join("");
+$("tr").innerHTML=TR.map(n=>`<button class="tcard" data-a="det" data-n="${n}"><span class="ini">${n[0]}</span>${nmHTML(n)}</button>`).join("");
 
 document.addEventListener("click",e=>{const m=e.target.closest(".modal");if(m&&(e.target===m||e.target.hasAttribute("data-close"))){m.classList.remove("open");return}const a=e.target.closest("[data-a]");if(a){act(a.dataset.a,a.dataset.n);return}const l=e.target.closest("[data-l]");if(l){LET=l.dataset.l;document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b===l));drawList()}});
 document.addEventListener("change",e=>{if(e.target.id==="c1"||e.target.id==="c2")cmpShow()});
@@ -194,3 +199,100 @@ $("lnGo").onclick=()=>{const n=$("lnName").value.trim();if(!n){toast("Isi nama p
 $("lnOut").onclick=()=>{user=null;LS.r("sn_user");drawUser();$("mLogin").classList.remove("open");toast("Kamu sudah keluar")};
 
 drawList();drawFav();drawUser();
+function route(){const h=(location.hash||"#beranda").slice(1);const p=["beranda","generator","kombinasi","cek","zodiak","trending","favorit","tentang","kebijakan-privasi","kontak","v2Nm"].includes(h)?h:"beranda";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===p));$("menu").classList.remove("open");document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+p));if(p==="favorit")drawFav();window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+$("burger").onclick=()=>$("menu").classList.toggle("open");
+document.addEventListener("click",e=>{if(!e.target.closest(".mwrap"))$("menu").classList.remove("open")});
+const V2S=["Unik &amp; Terinspirasi Alam","Puitis &amp; Bermakna","Kurang Umum &amp; Modern","Nama Belakang Jepang","Nama Gelap","Ide Nama Depan Jepang (Cewek)"];
+const V2=[
+[0,"Kizuki","Jepang · 希月","Bulan yang langka."],
+[0,"Mizore","Jepang · みぞれ","Hujan es atau gerimis salju."],
+[0,"Hotaru","Jepang · 蛍","Kunang-kunang."],
+[0,"Mizuki","Jepang · 美月","Bulan yang indah."],
+[0,"Hayami","Jepang · 早見","Kecantikan yang langka, juga berarti melihat lebih awal."],
+[0,"Suzume","Jepang · 雀","Burung pipit."],
+[0,"Tsubaki","Jepang · 椿","Bunga camellia."],
+[0,"Ume","Jepang · 梅","Pohon plum."],
+[0,"Urara","Jepang · 麗","Tenang atau indah."],
+[0,"Zakuro","Jepang · 柘榴","Delima."],
+[1,"Kokorohime","Jepang · 心姫","Putri hati."],
+[1,"Momoe","Jepang · 百恵","Seratus berkah."],
+[1,"Shiori","Jepang · 詩織","Puisi, dan merangkai."],
+[1,"Sayuki","Jepang · 桜季","Musim bunga sakura."],
+[1,"Yua","Jepang · 結愛","Cinta yang mengikat."],
+[1,"Chiasa","Jepang · 千朝","Seribu pagi."],
+[2,"Sarii","Jepang · さりい","Bisa ditulis dengan kanji seperti 彩 (warna), 莉 (melati), dan 伊 (itu)."],
+[2,"Ritsuka","Jepang · 立花","Bunga yang berdiri dan bangkit."],
+[2,"Juna","Jepang · 寿愛","Ucapan selamat, umur panjang, dan cinta."],
+[2,"Amei","Jepang · 雨愛","Cinta hujan, contoh kanji yang jarang dipakai."],
+[3,"ISHIKAWA","Nama belakang · 石川","Nama keluarga Jepang."],
+[3,"SAITO","Nama belakang · 斉藤","Nama keluarga Jepang."],
+[3,"TOGASHI","Nama belakang · 冨樫","Nama keluarga Jepang."],
+[3,"MATSUMOTO","Nama belakang · 松本","Nama keluarga Jepang."],
+[3,"SUGAWARA","Nama belakang · 菅原","Nama keluarga Jepang."],
+[3,"KATAYAMA","Nama belakang · 片山","Nama keluarga Jepang."],
+[3,"MOCHIZUKI","Nama belakang · 望月","Nama keluarga Jepang."],
+[3,"KAWASAKI","Nama belakang · 川崎","Nama keluarga Jepang."],
+[3,"OKAZAKI","Nama belakang · 岡崎","Nama keluarga Jepang."],
+[3,"YAGAMI","Nama belakang · 夜神","Nama keluarga Jepang."],
+[3,"NISHIKAWA","Nama belakang · 西川","Nama keluarga Jepang."],
+[3,"KAMIYAMA","Nama belakang · 神山","Nama keluarga Jepang."],
+[3,"MURAKAMI","Nama belakang · 村上","Nama keluarga Jepang."],
+[3,"TAKAHASHI","Nama belakang · 高橋","Nama keluarga Jepang."],
+[3,"TSUKAMOTO","Nama belakang · 塚本","Nama keluarga Jepang."],
+[4,"Akumi","Nama gelap","Yang gelap."],
+[4,"Amaya","Nama gelap","Hujan malam."],
+[4,"An","Nama gelap","Gelap."],
+[4,"Anri","Nama gelap","Melati gelap."],
+[4,"Hai","Nama gelap","Abu."],
+[4,"Hatsuki","Nama gelap","Bunga bulan."],
+[4,"Hotaru","Nama gelap","Kunang-kunang."],
+[4,"Kage","Nama gelap","Bayangan."],
+[4,"Kaguya","Nama gelap","Malam yang bersinar."],
+[4,"Kuroguro","Nama gelap","Hitam pekat."],
+[4,"Makkuro","Nama gelap","Hitam legam."],
+[4,"Mayonaka","Nama gelap","Tengah malam."],
+[4,"Mika","Nama gelap","Bulan baru."],
+[4,"Mokutan","Nama gelap","Arang kayu."],
+[4,"Sumi","Nama gelap","Tinta hitam."],
+[4,"Sekitan","Nama gelap","Batu bara."],
+[4,"Susu","Nama gelap","Jelaga."],
+[4,"Tsuki","Nama gelap","Bulan."],
+[4,"Tsukiko","Nama gelap","Anak bulan."],
+[4,"Yami","Nama gelap","Kegelapan."],
+[4,"Yamiyo","Nama gelap","Malam yang gelap."],
+[4,"Yasha","Nama gelap","Iblis malam."],
+[4,"Yoru","Nama gelap","Malam."],
+[5,"Nozomi","Cewek · 望","Nama depan Jepang untuk cewek."],
+[5,"Mei","Cewek · 芽依","Nama depan Jepang untuk cewek."],
+[5,"Airi","Cewek · 愛莉","Nama depan Jepang untuk cewek."],
+[5,"Kana","Cewek · 佳奈","Nama depan Jepang untuk cewek."],
+[5,"Koharu","Cewek · 小春","Nama depan Jepang untuk cewek."],
+[5,"Aiko","Cewek · 愛子","Nama depan Jepang untuk cewek."],
+[5,"Haruka","Cewek · 遥","Nama depan Jepang untuk cewek."],
+[5,"Ena","Cewek · 依奈","Nama depan Jepang untuk cewek."],
+[5,"Miyu","Cewek · 美優","Nama depan Jepang untuk cewek."],
+[5,"Rei","Cewek · 麗","Nama depan Jepang untuk cewek."],
+[5,"Yumi","Cewek · 由美","Nama depan Jepang untuk cewek."],
+[5,"Suzu","Cewek · 鈴","Nama depan Jepang untuk cewek."]
+];
+const V2G=["Lily Amarillys.","Camorra Ayselle.","Terésha Miaw","Joélene S'envoler.","Chérie iaa?!","Rishéecy.","viviènne, <3","— Hazelyór.","Yvonné's.","— Elysiänna.","a, Ara Ethéssia.","Nata étoiles.","Vior c'est la vie","Natasya c'est la vie.","Liliya Chouétte !","(ur name) fräuleins.","Strélica ceyline.","càrmoira, aeliya :p","adorable, Lya","jenephie, cya !"];
+const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function drawV2(){
+ const secs=V2S.map((t,i)=>{
+  const cards=V2.filter(r=>r[0]===i).map(r=>`<article class="card"><div class="meta">${r[2]}</div><h3>${nmHTML(r[1])}</h3><p>${r[3]}</p><div class="acts"><button class="btn sm" data-a="copy" data-n="${r[1]}">Salin</button></div></article>`).join("");
+  return `<h3 class="v2h">${t}</h3><div class="grid">${cards}</div>`;
+ }).join("");
+ const girl=`<h3 class="v2h">GIRL (ide nickname)</h3><ul class="ide">${V2G.map(s=>`<li><span>${escH(s)}</span><button class="btn sm" data-a="copy" data-n="${escH(s)}">Salin</button></li>`).join("")}</ul>`;
+ $("v2list").innerHTML=secs+girl;
+}
+drawV2();
+let trendMine=LS.g("sn_trend",{}),sharedTotals=null,dbRef=null,sharedReady=false,pushing=false,dirty=false;
+let cid=LS.g("sn_cid",null);if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);LS.s("sn_cid",cid)}
+function bumpTrend(n,k,d){const cur=trendMine[n]||{c:0,f:0};cur[k]=Math.max(0,(cur[k]||0)+d);trendMine[n]=cur;LS.s("sn_trend",trendMine);pushTrend();drawTrend()}
+async function pushTrend(){if(!dbRef||!sharedReady)return;if(pushing){dirty=true;return}pushing=true;try{await dbRef.doc("picks/"+cid).set({v:trendMine})}catch(e){}pushing=false;if(dirty){dirty=false;pushTrend()}}
+function drawTrend(){const src=sharedTotals||trendMine;const rows=Object.keys(src).map(n=>({n:n,c:src[n].c||0,f:src[n].f||0})).filter(r=>r.c+r.f>0).sort((a,b)=>(b.c+b.f)-(a.c+a.f)||a.n.localeCompare(b.n)).slice(0,12);$("tr").innerHTML=rows.length?rows.map((r,i)=>`<button class="tcard" data-a="${find(r.n)?"det":"copy"}" data-n="${escA(r.n)}"><span class="ini">${i+1}</span>${nmHTML(r.n)}<small class="ts">${r.c} salin · ${r.f} favorit</small></button>`).join(""):'<p class="lead">Belum ada yang disalin atau difavoritkan. Mulai dari nama yang kamu suka, dan daftar ini akan terisi.</p>'}
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;dbRef=db;db.collection("picks").onSnapshot(snap=>{if(snap.metadata.fromCache)return;const tot={};snap.docs.forEach(d=>{const v=(d.data()||{}).v||{};Object.keys(v).forEach(n=>{const x=v[n]||{};const t=tot[n]||(tot[n]={c:0,f:0});t.c+=Number(x.c)||0;t.f+=Number(x.f)||0})});sharedTotals=tot;if(!sharedReady){sharedReady=true;if(Object.keys(trendMine).length)pushTrend()}drawTrend()},()=>{})}catch(e){}})();
+drawTrend();
+
+

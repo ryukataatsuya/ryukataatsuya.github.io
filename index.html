@@ -6,17 +6,17 @@
 <title>SaranNama - Saran Nama Anak</title>
 <meta name="claude:search" content="SaranNama adalah website saran nama anak dalam bahasa Indonesia. Pengunjung bisa mencari nama lewat arti, huruf awal, asal bahasa, agama, dan panjang nama, lalu menyimpan favorit, mengacak nama, mengecek arti nama, dan mencari nama dari tanggal lahir. Tampilannya krem, hangat, dan bergaya majalah. Nama lain: nama bayi, arti nama anak, generator nama.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
 <a class="logo" href="#beranda">Saran<em>Nama</em></a>
-<nav><a href="#beranda">Beranda</a><a href="#generator">Generator</a><a href="#trending">Trending</a><a href="#favorit">Favorit <span id="fc">0</span></a></nav>
+<nav><a href="#beranda">Beranda</a><a href="#v2Nm">v2Nm</a></nav><div class="mwrap"><button class="btn sm" id="burger" aria-label="Buka menu">☰</button><div class="menu" id="menu"><a href="#generator">Generator</a><a href="#kombinasi">Kombinasi</a><a href="#cek">Cek Arti</a><a href="#zodiak">Zodiak</a><a href="#trending">Trending</a><a href="#favorit">Favorit <span id="fc">0</span></a></div></div>
 <button class="btn sm" id="who"><span class="ini" id="av">?</span><span id="wn">Daftar / Masuk</span></button>
 </header>
 <main>
-<section id="beranda" class="hero">
+<section id="beranda" class="hero view on">
 <span class="star" style="top:26px;left:4px">✦</span>
 <span class="star" style="top:120px;right:30px;font-size:1rem">✦</span>
 <div class="sticker">Gratis. Nggak usah pusing.</div>
@@ -36,7 +36,7 @@
 <div id="grid" class="grid"></div>
 </section>
 
-<section id="generator">
+<section id="generator" class="view">
 <h2>Nggak usah pusing, biar kami yang kocok</h2>
 <p class="lead">Pilih yang penting aja, sisanya biar acak.</p>
 <div class="panel">
@@ -52,7 +52,7 @@
 <div id="gres" class="grid"></div>
 </section>
 
-<section id="kombinasi">
+<section id="kombinasi" class="view">
 <h2>Coba gabungin, pas nggak?</h2>
 <p class="lead">Pilih depan, tengah, dan belakang. Hasilnya langsung muncul.</p>
 <div class="panel">
@@ -66,13 +66,13 @@
 </div>
 </section>
 
-<section id="cek">
+<section id="cek" class="view">
 <h2>Udah punya nama? Cek artinya di sini.</h2>
 <div class="row"><input id="ck" placeholder="Ketik nama, misal: Kayla" aria-label="Nama yang mau dicek"><button class="btn fill" id="ckBtn">Cek</button></div>
 <div id="ckr" style="margin-top:14px"></div>
 </section>
 
-<section id="zodiak">
+<section id="zodiak" class="view">
 <h2>Lahir bulan apa? Kita cocokin sama zodiaknya.</h2>
 <div class="panel tilt">
 <label>Tanggal lahir<input id="tl" type="date" style="margin-top:6px"></label>
@@ -80,31 +80,61 @@
 </div>
 </section>
 
-<section id="trending">
+<section id="trending" class="view">
 <h2>Lagi banyak dicari</h2>
-<p class="lead">Pilihan kurasi dari database kami.</p>
+<p class="lead">Dihitung dari nama yang paling sering disalin dan difavoritkan.</p>
 <div id="tr" class="tr"></div>
 </section>
 
-<section id="favorit">
+<section id="favorit" class="view">
 <h2>Favorit kamu</h2>
 <div id="favs" class="grid"></div>
 <div id="cmpBox"></div>
 </section>
 
-<section id="faq">
+<section id="tentang" class="view prose">
+<h2>Tentang SaranNama</h2>
+<p>SaranNama adalah tempat mencari nama untuk anak yang bukan cuma enak didengar, tapi juga punya arti. Kamu bisa mencari lewat arti, huruf awal, asal bahasa, agama, atau panjang nama, lalu menyimpan yang kamu suka sebagai favorit.</p>
+<p>Nama-nama di situs ini dikumpulkan dari berbagai daftar. Untuk nama yang asal katanya jelas, arti yang ditulis mengikuti makna kata asalnya. Untuk nama gabungan atau karangan, arti lebih ke harapan, bukan arti baku. Nama yang belum punya arti ditandai dengan tulisan “belum ada arti yang ditulis”.</p>
+<p>Situs ini tidak memakai akun sungguhan. Tombol Daftar / Masuk di pojok kanan atas hanya tampilan, dan favoritmu disimpan di browser kamu sendiri.</p>
+<p>Dibikin di Bandung, buat calon orang tua yang lagi bingung nyari nama.</p>
+
 <h2>Pertanyaan yang sering muncul</h2>
 <details><summary>Apakah gratis?</summary><p>Gratis. Nggak ada biaya tersembunyi, nggak perlu bayar buat lihat arti nama.</p></details>
 <details><summary>Apakah artinya akurat?</summary><p>Nama dari bahasa Arab, Sansekerta, atau Jawa diambil dari makna katanya. Nama gabungan atau karangan lebih ke harapan, jadi anggap sebagai gambaran, bukan arti baku.</p></details>
 <details><summary>Bisa dipakai untuk nama RP / samaran?</summary><p>Bisa buat nama karakter roleplay, nama samaran, atau sekadar inspirasi. Untuk dokumen resmi, cek lagi aturan pencatatan sipil di daerahmu.</p></details>
 <details><summary>Data saya aman?</summary><p>Favorit dan data login cuma disimpan di browser kamu. Nggak ada server kami yang nyimpen. Login di sini masih dummy, jadi cuma buat tampilan.</p></details>
 </section>
+<section id="kebijakan-privasi" class="view prose">
+<h2>Kebijakan Privasi</h2>
+<p>Halaman ini menjelaskan data apa saja yang dipakai SaranNama dan bagaimana data itu diperlakukan.</p>
+<h3>Data yang disimpan di browser kamu</h3>
+<p>Favorit dan data login dummy disimpan di penyimpanan lokal browser kamu. Data login hanya berisi nama panggilan dan email, jika kamu mengisinya. Kata sandi tidak disimpan. Data ini tinggal di perangkat kamu dan tidak dikirim ke server kami.</p>
+<h3>Data yang tidak kami kumpulkan</h3>
+<p>SaranNama tidak punya basis data di server, dan tidak memakai iklan maupun alat analitik di dalam halaman. Kami tidak meminta nomor telepon, alamat, atau data pribadi lain.</p>
+<h3>Layanan pihak ketiga</h3>
+<p>Font diambil dari Google Fonts. Tombol Kirim ke Pasangan membuka WhatsApp lewat tautan wa.me hanya saat kamu menekannya. Penyedia hosting dan Google dapat mencatat data teknis standar, seperti alamat IP, sesuai kebijakan mereka sendiri.</p>
+<h3>Cara menghapus data</h3>
+<p>Tekan Keluar di jendela login untuk menghapus data login. Untuk menghapus favorit, tekan Love lagi pada nama yang ingin dibuang, atau hapus data situs dari pengaturan browser kamu.</p>
+<h3>Anak-anak</h3>
+<p>Situs ini ditujukan untuk orang dewasa yang sedang mencari nama untuk anak. Kami tidak sengaja mengumpulkan data dari anak-anak.</p>
+<h3>Perubahan kebijakan</h3>
+<p>Kebijakan ini bisa diperbarui sewaktu-waktu. Versi terbaru selalu ada di halaman ini.</p>
+<h3>Kontak</h3>
+<p>Pertanyaan soal privasi bisa dikirim ke <a href="mailto:websitescarlett@gmail.com">websitescarlett@gmail.com</a>.</p>
+</section>
+<section id="kontak" class="view prose">
+<h2>Kontak</h2>
+<p>Ada saran nama, laporan kesalahan, atau pertanyaan soal privasi? Kirim email ke alamat di bawah ini.</p>
+<p><a class="btn fill" href="mailto:websitescarlett@gmail.com">websitescarlett@gmail.com</a></p>
+</section>
+<section id="v2Nm" class="view"><h2>v2Nm</h2><p class="lead">Update tambahan nama. Setiap update nama baru dibuat sebagai halaman sendiri seperti ini, supaya daftar utama tidak berubah.</p><div id="v2list"></div></section>
 </main>
 
 <footer>
 <div class="logo">SaranNama</div>
 <p>Dibikin di Bandung, buat calon orang tua yang lagi bingung nyari nama.</p>
-<p><a href="#">Tentang</a><a href="#">Kebijakan Privasi</a><a href="#">Kontak</a></p>
+<p><a href="#tentang">Tentang</a><a href="#kebijakan-privasi">Kebijakan Privasi</a><a href="#kontak">Kontak</a></p>
 <p>© 2026 SaranNama</p>
 </footer>
 
@@ -116,6 +146,7 @@
 </div></div>
 
 <div class="modal" id="mDet"><div class="box" id="detBox"></div></div>
+<div class="modal" id="mCopy"><div class="box"><button class="x" data-close aria-label="Tutup">×</button><h3>Salin manual</h3><p class="lead">Browser kamu tidak mengizinkan salin otomatis. Tekan lama di kotak ini, lalu pilih Salin.</p><input id="cpyTxt" readonly></div></div>
 <div id="toast"></div>
 
 <script src="script.js"></script>

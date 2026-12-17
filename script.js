@@ -295,4 +295,27 @@ function drawTrend(){const src=sharedTotals||trendMine;const rows=Object.keys(sr
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;dbRef=db;db.collection("picks").onSnapshot(snap=>{if(snap.metadata.fromCache)return;const tot={};snap.docs.forEach(d=>{const v=(d.data()||{}).v||{};Object.keys(v).forEach(n=>{const x=v[n]||{};const t=tot[n]||(tot[n]={c:0,f:0});t.c+=Number(x.c)||0;t.f+=Number(x.f)||0})});sharedTotals=tot;if(!sharedReady){sharedReady=true;if(Object.keys(trendMine).length)pushTrend()}drawTrend()},()=>{})}catch(e){}})();
 drawTrend();
 
-
+(function(){
+const V3="v3Nm";
+if(document.getElementById(V3))return;
+const esc3=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const V3S=[
+{t:"Nickname ideas by einah",n:"Dibuat oleh einah (@writemyeyess).",i:["❥ . valechi:sa (&.","❥ . ♡.. chevyle! ●___●","❥ . @. biyeel. ^.^ ) §","❥ . '!3 .kieran! ♡ ,","❥ . .___. willow =3!","❥ . nekochie :bb @."]},
+{t:"Female nickname ideas +1",n:"Dibuat oleh asheya (@kittieshey).",i:["✿. Yvecia Leinarel le.","✿. Neithera Alevient.","✿. Eveloura Fairllene.","✿. Ceislyn Haffleway.","✿. Castilla Develynth.","✿. Meissla Hyourinth.","✿. Eudette Nympheia.","✿. Leiona Mistlaviene.","✿. Mouryth Florabelle.","✿. Avelliea Klee adora."]},
+{t:"Female nickname ideas +1 (2)",n:"",i:["✿. gabiella saphire ~","✿. ethereal, meldova. ✧","✿. with amour, catya..","✿. sheirene ✧ micaleth","✿. beautifies, divienne.","✿. laffiella, efloiryne's ≋","✿. mood maker, mirae..","✿. bevisely scaviene. 雨","✿. asherlyne, eithney •.•","✿. eternity, celovia.. +♡"]},
+{t:"Female nickname ideas",n:"",i:["✿. miaowy >__♡","✿. adorlye bae :c","✿. jeevica kleyla","✿. amouys carly","✿. miyoella giee.","✿. pawshynee. ♡","✿. esh'ceisera :p","✿. ivaneesha bey.","✿. ceylodie vienn.","✿. mica heartfloe."]},
+{t:"Female nickname ideas +1 (3)",n:"",i:["✿. camiorra :c","✿. Leylafiore..","✿. elfetheria <3","✿. celfaey wle","✿. venesiee :p","✿. Fyoreth 미연.","✿. glenchy >u<","✿. she: ladyscia","✿. Cysent West.","✿. cherie ivys. ♡"]},
+{t:"Simple name ideas - Girl",n:"",i:['". . Arsyella. ♡"','". . Joenna. ♡"','". . Bibey. ♡"','". . Arshie. ♡"','". . Jocelyn. ♡"','". . Sainela. ♡"','". . Linnea. ♡"','". . Winter. ♡"','". . Valencia. ♡"','". . Kylie. ♡"','". . Claryn. ♡"','". . Madison. ♡"']},
+{t:"Simple name ideas by sunflovwers",n:"Dibuat oleh sunflovwers.",i:['". . Chaemiwa. ♡"','". . Elythena. ♡"','". . Miraebel. ♡"','". . Louisena. ♡"','". . Kiyesha. ♡"','". . Abelyna. ♡"','". . Valiechi. ♡"','". . Yukira. ♡"','". . Nayaruna. ♡"','". . Ophelia. ♡"','". . Hamina. ♡"','". . Mitasya. ♡"','". . Kiellysa. ♡"','". . Jielsy. ♡"','". . Delyfei. ♡"','". . Janeth. ♡"']}
+];
+const html=V3S.map(s=>`<h3 class="v2h">${esc3(s.t)}</h3>${s.n?`<p class="lead">${esc3(s.n)}</p>`:""}<ul class="ide">${s.i.map(x=>`<li><span>${esc3(x)}</span><button class="btn sm" data-a="copy" data-n="${esc3(x)}">Salin</button></li>`).join("")}</ul>`).join("");
+const sec=document.createElement("section");
+sec.id=V3;sec.className="view";
+sec.innerHTML=`<h2>v3Nm</h2><p class="lead">Update tambahan nickname. Seperti update sebelumnya, daftar ini dipisah ke halaman sendiri.</p>${html}`;
+(document.querySelector("main")||document.body).appendChild(sec);
+const nav=document.querySelector("nav");
+if(nav)nav.insertAdjacentHTML("beforeend",`<a href="#${V3}">v3Nm</a>`);
+function showV3(){if(location.hash!=="#"+V3)return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v===sec));document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+V3));window.scrollTo(0,0)}
+addEventListener("hashchange",showV3);
+showV3();
+})();

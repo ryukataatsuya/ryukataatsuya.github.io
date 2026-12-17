@@ -320,7 +320,6 @@ function showV3(){if(location.hash!=="#"+V3)return;document.querySelectorAll(".v
 addEventListener("hashchange",showV3);
 showV3();
 })();
-
 (function(){
 if(document.getElementById("fgFontList"))return;
 const fsec=$("font");

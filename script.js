@@ -296,7 +296,6 @@ function drawTrend(){const src=sharedTotals||trendMine;const rows=Object.keys(sr
 drawTrend();
 
 
-
 (function(){
 const V3="v3Nm";
 if(document.getElementById(V3))return;

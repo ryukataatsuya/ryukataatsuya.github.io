@@ -1,0 +1,196 @@
+const D=[
+["Muhammad Arka Pratama","L","Arab","Islam","Maknanya: yang terpuji, bersinar seperti matahari, dan jadi yang pertama.","berani, pemimpin"],
+["Arka Pradana Maheswara","L","Sansekerta","Hindu","Artinya matahari yang utama, dan Maheswara itu sebutan untuk Yang Maha Agung.","kuat, pemimpin"],
+["Anandika Elvanza","L","Sansekerta","Umum","Kalo digabung jadi: kebahagiaan yang tumbuh besar dan bersinar.","ceria, hangat"],
+["Aliano Grenald Jivano","L","Inggris","Umum","Harapannya: hidup yang penuh semangat dan selalu bergerak maju.","ceria, berani"],
+["Brian Arielanda Renandy","L","Inggris","Kristen","Maknanya: mulia dan kuat seperti singa, dengan hati yang lapang.","berani, adil"],
+["Devin Herinza Erlinvio","L","Inggris","Umum","Artinya penyair yang bijak dan teliti dalam bertutur.","teliti, adil"],
+["Erlan Harmazha Gemilang","L","Sansekerta","Hindu","Kalo digabung jadi: cahaya yang gemilang dan penuh harmoni.","cerdas, hangat"],
+["Geryan Attala Marhandra","L","Arab","Islam","Harapannya: anak yang kuat dan tangguh, selalu tahu jalan pulang.","tekun, kuat"],
+["Ravendra Alzano Praditya","L","Sansekerta","Hindu","Artinya raja matahari yang gagah dan bersinar.","pemimpin, berani"],
+["Elvano Ghifary Aditya","L","Sansekerta","Umum","Maknanya: matahari yang lembut, bersinar untuk banyak orang.","lembut, hangat"],
+["Kenzo Alfarezi Pramudya","L","Jepang","Umum","Kenzo berarti sehat dan kuat, Pramudya berarti yang utama dan bijak.","kuat, cerdas"],
+["Bimo Ardiansyah Mahendra","L","Sansekerta","Hindu","Bimo itu sosok Bima yang kuat, Mahendra artinya raja besar.","kuat, berani"],
+["Raka Pramudya Angkasa","L","Sansekerta","Hindu","Raka berarti bulan purnama, Angkasa itu langit yang luas.","tenang, lembut"],
+["Axel","L","Inggris","Umum","Artinya ayah yang damai.","tenang, adil"],
+["Kenzo","L","Jepang","Umum","Maknanya: sehat, kuat, dan membangun hal yang baik.","kuat, teliti"],
+["Ezra","U","Inggris","Kristen","Artinya penolong yang setia dan bisa diandalkan.","hangat, lembut"],
+["Milo","L","Inggris","Umum","Harapannya: si ceria yang gampang disayang semua orang.","ceria, hangat"],
+["Arka","L","Sansekerta","Hindu","Artinya matahari, sinar yang hangat dan menerangi.","hangat, pemimpin"],
+["Bimo","L","Sansekerta","Hindu","Maknanya: kuat dan tegas seperti Bima sang ksatria.","kuat, berani"],
+["Elang","L","Sunda","Umum","Artinya burung elang, lambang pengamat yang tajam dan pemberani.","mandiri, teliti"],
+["Aurellia Windana Janisa","P","Inggris","Umum","Kalo digabung jadi: cahaya emas yang dibawa angin yang lembut.","lembut, ceria"],
+["Hazellynn Samantha","P","Inggris","Kristen","Hazel itu pohon yang bijak, Samantha artinya pendengar yang baik.","tenang, teliti"],
+["Elodye Gallerynn","P","Inggris","Umum","Harapannya: gadis lembut yang punya dunia sendiri penuh warna.","lembut, cerdas"],
+["Maureen Alzeera","P","Inggris","Katolik","Maknanya: dari Maria, yang dicintai dan bercahaya.","hangat, lembut"],
+["Abigail Jasmine","P","Inggris","Kristen","Abigail artinya ayah bersukacita, Jasmine itu bunga melati yang harum.","ceria, lembut"],
+["Valencia Nathania","P","Inggris","Kristen","Valencia berarti kuat dan sehat, Nathania itu rezeki pemberian Tuhan.","kuat, adil"],
+["Zevanya Queena Anantasia","P","Arab","Islam","Kalo digabung jadi: ratu yang abadi dan selalu dicintai.","pemimpin, kuat"],
+["Karen Alessia Cestaro","P","Inggris","Katolik","Karen itu murni, Alessia itu pelindung yang setia.","adil, teliti"],
+["Anastasya Bumi Semesta","P","Inggris","Umum","Maknanya: kebangkitan yang tumbuh dari bumi dan semesta.","tekun, mandiri"],
+["Aurellia","P","Inggris","Umum","Artinya cahaya keemasan yang hangat.","ceria, hangat"],
+["Kayla","P","Inggris","Umum","Harapannya: gadis yang cantik dan berbakat, sederhana tapi menawan.","ceria, cerdas"],
+["Aurel","P","Inggris","Umum","Artinya emas, yang berkilau dan berharga.","tekun, ceria"],
+["Kalea","P","Inggris","Umum","Maknanya: cerah dan ceria, sinar yang membuat suasana hangat.","ceria, cerdas"],
+["Naura","P","Arab","Islam","Maknanya: cahaya yang lembut, dari kata nur.","lembut, teliti"],
+["Celestine","P","Inggris","Kristen","Artinya surgawi, yang berasal dari langit.","tenang, lembut"],
+["Seraphina","P","Inggris","Kristen","Kalo digabung jadi: malaikat yang bercahaya dan penuh kasih.","hangat, lembut"],
+["Vivienne","P","Inggris","Umum","Harapannya: gadis yang hidup penuh energi dan semangat.","ceria, berani"],
+["Callista","P","Inggris","Umum","Maknanya: yang paling indah, cantik di setiap sisi.","adil, ceria"],
+["Olivia","P","Inggris","Umum","Artinya pohon zaitun, lambang damai dan kemakmuran.","lembut, hangat"],
+["Emma","P","Inggris","Umum","Maknanya: utuh dan menyeluruh, dari akar kata Jerman kuno.","hangat, teliti"],
+["Charlotte","P","Inggris","Umum","Artinya perempuan merdeka, bentuk feminin dari Charles.","mandiri, berani"],
+["Amelia","P","Inggris","Umum","Harapannya: rajin dan tekun, dari akar kata yang berarti kerja keras.","tekun, teliti"],
+["Ava","P","Inggris","Umum","Maknanya: burung kecil yang lincah, juga bisa berarti kehidupan.","ceria, lembut"],
+["Sophia","P","Inggris","Umum","Artinya kebijaksanaan, dari bahasa Yunani.","cerdas, tenang"],
+["Isabella","P","Inggris","Kristen","Maknanya: yang setia kepada Tuhan, bentuk Spanyol dari Elisabet.","hangat, lembut"],
+["Mia","P","Inggris","Umum","Artinya yang dicintai, bentuk pendek dari Maria.","ceria, hangat"],
+["Evelyn","P","Inggris","Kristen","Harapannya: lembut dan menawan, nama klasik yang tetap disukai.","lembut, cerdas"],
+["Harper","P","Inggris","Umum","Maknanya: pemain harpa, nama dari profesi zaman dulu.","ceria, cerdas"],
+["Luna","P","Inggris","Umum","Artinya bulan, dari bahasa Latin.","tenang, lembut"],
+["Camila","P","Inggris","Umum","Maknanya: pendamping muda yang setia dalam upacara, dari bahasa Latin.","adil, tenang"],
+["Gianna","P","Inggris","Kristen","Artinya Tuhan itu murah hati, bentuk Italia dari Johanna.","hangat, ceria"],
+["Elizabeth","P","Inggris","Kristen","Artinya Tuhan adalah sumpahku, nama Ibrani yang klasik.","tenang, adil"],
+["Eleanor","P","Inggris","Umum","Maknanya: cahaya yang lembut dan berhati terang.","lembut, cerdas"],
+["Ella","P","Inggris","Umum","Artinya cantik dan menawan, bentuk pendek yang manis.","ceria, cantik"],
+["Abigail","P","Inggris","Kristen","Kalo digabung jadi: ayah bersukacita, nama Ibrani yang hangat.","ceria, lembut"],
+["Sofia","P","Inggris","Umum","Artinya kebijaksanaan, versi Spanyol dari Sophia.","cerdas, teliti"],
+["Avery","P","Inggris","Umum","Maknanya: penguasa peri, nama dari bahasa Inggris kuno.","pemimpin, berani"],
+["Scarlett","P","Inggris","Umum","Artinya merah cerah, dari nama kain berwarna merah.","berani, ceria"],
+["Emily","P","Inggris","Umum","Harapannya: saingan yang baik dan penuh semangat, dari akar kata Latin.","tekun, ceria"],
+["Aria","P","Inggris","Umum","Maknanya: nyanyian atau melodi, sekaligus berarti udara.","ceria, lembut"],
+["Penelope","P","Inggris","Umum","Artinya penenun yang sabar, dari kisah Yunani kuno.","tekun, teliti"],
+["Chloe","P","Inggris","Umum","Maknanya: tunas hijau yang baru tumbuh, dari bahasa Yunani.","lembut, hangat"],
+["Layla","P","Arab","Islam","Artinya malam, dari bahasa Arab.","tenang, lembut"],
+["Liam","L","Inggris","Umum","Artinya pelindung yang kuat, bentuk pendek dari William.","berani, kuat"],
+["Oliver","L","Inggris","Umum","Maknanya: pohon zaitun, lambang damai.","tenang, adil"],
+["Elijah","L","Inggris","Kristen","Harapannya: Tuhan adalah Yahweh, nama Ibrani yang tegas.","pemimpin, berani"],
+["James","L","Inggris","Kristen","Artinya pengganti, bentuk Inggris dari Yakobus.","adil, tekun"],
+["William","L","Inggris","Umum","Maknanya: pelindung yang tegas, dari bahasa Jerman kuno.","pemimpin, kuat"],
+["Benjamin","L","Inggris","Umum","Artinya anak kesayangan, dari bahasa Ibrani.","hangat, adil"],
+["Lucas","L","Inggris","Umum","Maknanya: cahaya, dari bahasa Latin.","cerdas, ceria"],
+["Henry","L","Inggris","Umum","Artinya penguasa rumah, dari bahasa Jerman kuno.","pemimpin, kuat"],
+["Theodore","L","Inggris","Kristen","Maknanya: hadiah Tuhan, dari bahasa Yunani.","adil, tenang"],
+["Jack","L","Inggris","Umum","Harapannya: anak yang gigih dan tangguh, bentuk pendek dari John.","ceria, berani"],
+["Alexander","L","Inggris","Umum","Artinya pelindung manusia, dari bahasa Yunani.","pemimpin, berani"],
+["Mateo","L","Inggris","Umum","Maknanya: pemberian Tuhan, bentuk Spanyol dari Matius.","hangat, tekun"],
+["Daniel","L","Inggris","Kristen","Artinya Tuhan adalah hakimku, dari bahasa Ibrani.","adil, teliti"],
+["Michael","L","Inggris","Kristen","Maknanya: siapa seperti Tuhan, dari bahasa Ibrani.","kuat, berani"],
+["Mason","L","Inggris","Umum","Artinya tukang batu, nama dari profesi zaman dulu.","tekun, kuat"],
+["Sebastian","L","Inggris","Umum","Maknanya: yang dihormati, dari bahasa Yunani.","pemimpin, cerdas"],
+["Ethan","L","Inggris","Umum","Artinya kuat dan kokoh, dari bahasa Ibrani.","kuat, tenang"],
+["Owen","L","Inggris","Umum","Maknanya: muda dan mulia, dari bahasa Welsh.","lembut, ceria"],
+["Samuel","L","Inggris","Kristen","Artinya Tuhan telah mendengar, dari bahasa Ibrani.","tenang, adil"],
+["Jacob","L","Inggris","Kristen","Maknanya: pengganti atau pemegang tumit, dari bahasa Ibrani.","tekun, mandiri"],
+["John","L","Inggris","Kristen","Artinya Tuhan itu murah hati, dari bahasa Ibrani.","adil, hangat"],
+["Joseph","L","Inggris","Kristen","Maknanya: Tuhan akan menambah, dari bahasa Ibrani.","tekun, lembut"],
+["David","L","Inggris","Kristen","Artinya yang dicintai, dari bahasa Ibrani.","berani, lembut"],
+["Gabriel","L","Inggris","Kristen","Maknanya: Tuhan adalah kekuatanku, dari bahasa Ibrani.","kuat, lembut"],
+["Leonardo","L","Inggris","Umum","Artinya kuat seperti singa, dari bahasa Jerman kuno.","berani, kuat"],
+["Fayrinza Alvira","P","Inggris","Umum","Harapannya: cerah dan percaya diri, selalu punya jalan terang.","ceria, berani"],
+["Qamara Nayyira","P","Arab","Islam","Maknanya: bulan yang bersinar terang, dari bahasa Arab.","cerdas, tenang"],
+["Ursyla Veronne","P","Inggris","Umum","Artinya beruang kecil, lambang keberanian yang lembut.","berani, lembut"],
+["Xaviera Lunelle","P","Inggris","Katolik","Kalo digabung jadi: rumah baru yang penuh cahaya, dari nama Xavier.","cerdas, ceria"],
+["Ysabella Rinjani","P","Inggris","Katolik","Maknanya: gunung yang tinggi dan teguh, dari nama gunung di Lombok.","kuat, tenang"],
+["Zahra Quintessa","P","Arab","Islam","Artinya bunga yang bercahaya, dari bahasa Arab zahra.","cerdas, cantik"],
+["Ilyana Sekarwangi","P","Jawa","Umum","Artinya bunga yang harum, sekar berarti bunga dalam bahasa Jawa.","lembut, ceria"],
+["Nayla Kirania","P","Arab","Islam","Artinya hadiah yang berharga, dari bahasa Arab.","lembut, tekun"],
+["Tiarra Sunniva","P","Inggris","Kristen","Maknanya: mahkota yang berkilau, dari kata Latin tiara.","berani, cantik"],
+["Dhiyanisa Maharani","P","Sansekerta","Hindu","Kalo digabung jadi: ratu yang agung dan penuh kebijaksanaan.","pemimpin, cerdas"],
+["Sekar Mayangsari","P","Jawa","Umum","Harapannya: bunga yang tenang seperti senja yang lembut.","tenang, lembut"],
+["Ayesha Rainanda","P","Arab","Islam","Maknanya: hidup dan sejahtera, dari nama Aisyah.","hangat, tenang"],
+["Valeska Ruvani","P","Inggris","Umum","Artinya kuat dan sehat, varian dari nama Valerie.","kuat, berani"],
+["Iraya Velisha","P","Inggris","Umum","Harapannya: lembut dan menenangkan, seperti pagi yang sejuk.","tenang, lembut"],
+["Jelita Sanvora","P","Sunda","Umum","Artinya cantik dan menawan, jelita berarti elok.","cantik, ceria"],
+["Wulandari Kayara","P","Jawa","Umum","Maknanya: bulan yang indah, wulan berarti bulan dalam bahasa Jawa.","tenang, cantik"],
+["Yurenza Lelianthi","P","Sansekerta","Hindu","Artinya bunga lili yang mekar, lambang keindahan.","lembut, cantik"],
+["Dimitra Elvaria","P","Inggris","Umum","Harapannya: anak dari bumi yang subur, dari nama dewi panen Yunani.","hangat, adil"],
+["Gayatri Ayuna","P","Sansekerta","Hindu","Maknanya: doa yang suci dan penuh cahaya, dari kitab Veda.","tenang, cerdas"],
+["Hanami Zuvelle","P","Jepang","Umum","Artinya bunga sakura yang mekar, lambang keindahan yang singkat.","ceria, lembut"],
+["Fadlan Irsyadi","L","Arab","Islam","Artinya kebaikan dan keutamaan, dari bahasa Arab.","adil, tekun"],
+["Farel Kaisar Ardhana","L","Sansekerta","Umum","Maknanya: raja yang gagah dan teguh, ardhana berarti kekayaan.","pemimpin, berani"],
+["Qais Raffanza","L","Arab","Islam","Maknanya: tegak dan kokoh, nama yang sering dipakai di tanah Arab.","berani, kuat"],
+["Umar Zaelani","L","Arab","Islam","Artinya hidup panjang dan penuh berkah, dari nama Umar.","tekun, adil"],
+["Xavier Lentera","L","Inggris","Katolik","Kalo digabung jadi: rumah baru yang jadi lentera bagi banyak orang.","cerdas, berani"],
+["Yudhistira Aksara","L","Sansekerta","Hindu","Artinya teguh dan jujur, nama tokoh bijak dalam kisah Mahabharata.","adil, tenang"],
+["Uzair Radhika","L","Arab","Islam","Maknanya: penolong yang setia, dari nama Uzair dalam bahasa Arab.","hangat, teliti"],
+["Wirayuda Kanzara","L","Sansekerta","Hindu","Artinya pejuang yang gagah, wira berarti pahlawan.","berani, kuat"],
+["Iskandar Bayuaji","L","Arab","Islam","Maknanya: pelindung manusia, bentuk Arab dari Alexander.","pemimpin, berani"],
+["Haruki Pradipta","L","Jepang","Umum","Artinya pohon musim semi, lambang kehidupan yang baru.","ceria, lembut"],
+["Jovian Aldrich","L","Inggris","Katolik","Harapannya: tenang dan agung, seperti planet yang gagah.","pemimpin, tenang"],
+["Kaelan Prabhaswara","L","Sansekerta","Hindu","Maknanya: cahaya yang gemilang, prabha berarti cahaya.","cerdas, hangat"],
+["Lazuardi Kenzora","L","Arab","Islam","Artinya biru langit yang cerah dan tenang.","tenang, teliti"],
+["Nugraha Eldarion","L","Sansekerta","Hindu","Artinya anugerah dan berkah, nugraha berarti karunia.","hangat, adil"],
+["Orlando Seviran","L","Inggris","Umum","Maknanya: terkenal di negeri, dari nama Roland yang berarti kehormatan.","pemimpin, ceria"],
+["Pratama Lazuardo","L","Sansekerta","Hindu","Artinya yang utama dan terdepan, pratama berarti yang pertama.","pemimpin, berani"],
+["Quincy Adhitama","L","Inggris","Umum","Maknanya: anak kelima, dari nama Quintus yang berarti kelima.","cerdas, teliti"],
+["Tirtayasa Lenzo","L","Jawa","Umum","Artinya air jernih yang tenang, tirta berarti air suci.","tenang, adil"],
+["Vikram Ardanza","L","Sansekerta","Hindu","Maknanya: berani dan perkasa, vikrama berarti keberanian.","berani, kuat"],
+["Zayden Hakimi","L","Arab","Islam","Artinya bijak dan adil, hakim berarti pemberi keputusan.","adil, tekun"]
+];
+const NAMA_CEWEK=["Hazellynn Samantha", "Elodye Gallerynn", "Maureen Alzeera", "Abigail Jasmine", "Lenatha Harlette", "Harleena Grace", "Elizabeth Kalula", "Lizzie Maura", "Caroline Zafeena", "Sophia Maureeta", "Patricia Gwendoline", "Valencia Nathania", "Ashley Evelyn", "Loreenzha Anastashia", "Keelya Albey", "Claudia Jesslyn", "Jessica Lyza", "Annetha Lyncya", "Queenza Alesha", "Gabriella Verronyta", "Xyzena Azlyn", "Zeffanya Crysha", "Azyuna Daisy", "Atreysha Tsania", "Angelica Cerrel Galdine", "Aletta Chellys Gracelya", "Jesslyne Iyoraa Anatha", "Alexandre Christie Arkatama", "Vanesya Glenca Amara", "Lysandra Feligimali Grizellyn", "Grizellyn Rossa Aldebaran", "Venezhia Gabrelia Chirstine", "Axevelia Anastasia Bilgandia", "Kayla Nathalia Azevoyyige", "Achera Millionaires Dirgantara", "Annabelle Vennya Alendiogan", "Giselle Alexandre Anadra", "Fenya Verhoeven Anastasya", "Vinzalia Arlyattha", "Cervillya Ernatha Pramadya", "Navilda Zianyva Diana", "Ariellya Anandya", "Aurellia Windana Janisa", "Aisdhya Harnandia", "Danisha Zartanadh", "Raquell Kanzhaliya", "Daniva Jancelyne Okthasia", "Marlysa Vanessa Pramoedya", "Jane Serlynna Hansallia", "Yarniza Alfaza Prillynica", "Sera Checillya", "Herlisa Aunindya Olinvia", "Hasna Queensha Karinzy", "Linasya Indira Vianzya", "Fasya Cerynna Anastasya", "Aniscya Vyani Darlianna", "Etshya Sana Ranazhalia", "Casya Verynna Unarillya", "Prasyila Aunice Lasthiana", "Denisha Yarmashillya Sarindya", "Nadhya Anantha Elivanya", "Lily Amarillys", "Camorra Ayselle", "Terésha Miaw", "Joélene S'envoler", "Chérie", "Rishéecy", "Viviènne", "Hazelyór", "Yvonné", "Elysiänna", "Reverie Axylin", "Iliana Axelya", "Syera Natasya Carolina", "Karen Zivana", "Daisha Aghinata", "Rosalyn Vellyna", "Aurora Jesica", "Kalea Lyvanka", "Aveyra Thrissyla", "Lauren Renatha", "Triantica Cantika", "Laura Nathania Farissta", "Thania Gracya Cristy", "Audrey Nathania Farissta", "Tiara Kesya Angeline", "Aesria Gabrielle Isleen", "Anahira Gabrielle Izel", "Sereia Orelena Latasha", "Kenzura Kylie Aroha", "Ethel Lucille Frederica", "Aurora Natalie Jovanka", "Gracella Aysel Laurence", "Asteria Jeanetta Evelyn", "Alruna Zenobia Nefeli", "Senka Avyanna Lorena", "Violetta Rexanne Zamora", "Auretta Levanna Agatha", "Keysha Qiana Zoya", "Alletha Clarissa Elarian", "Aliana Samuela Deeva", "Camella Aleeza Axyl", "Karra Orzora Edurne", "Zianna Ashaki Vyora", "Shazia Axlelyn Ruby", "Zevanya Queena Anantasia", "Karen Alessia Cestaro", "Zeaana Anindya Anenthesa", "Jianna Anindya", "Anessha Keishaara Aprilia", "Anastasya Bumi Semesta", "Theresa Hanindya Lorenza", "Bianca Aurellia Ananthasia", "Rachell Natallia Aldebaran", "Lyora Rubyjane Anenthesaa", "Marcella Zalianty Ananthasia", "Shinizuka Mentari Asenja", "Melissa Fidyani Asenja", "Kalea Firmansyah Alfarezka", "Kanaya Audrey Grizellyn", "Annasya Khanza Valeria", "Chelsea Ananthasya Dewangga", "Keisha Veronica Adinata", "Sandra Putri Pradipta", "Naisha Khanezza Azkia", "Rynn Kánaeru", "Flyy Yumikáze", "Naéllyn Alzée", "Elynn Pleásure", "Máizu Ayáshii", "Kárin Kiyomi", "Azámi Kázuna", "Rináa Kázue", "Máyuri Michiko", "Yurii Yoshimitsu", "Ritsukáa Mizuki", "Evéllyn Luciáa", "Fujishi Dorunáa", "Kázuchi Méshika", "Rinzu Chirunáa", "Rukáa Shiréka", "Reináa Fuze", "Luciénna Hanáfell", "Séina Réizuna", "Mélvina Vaéllyn", "Lynn Séraphine", "Aréllya Fáeza", "Rézuna El Zumi", "Aellyn Fárupmi", "Olivia", "Emma", "Charlotte", "Amelia", "Ava", "Sophia", "Isabella", "Mia", "Evelyn", "Harper", "Luna", "Camila", "Gianna", "Elizabeth", "Eleanor", "Ella", "Abigail", "Sofia", "Avery", "Scarlett", "Emily", "Aria", "Penelope", "Chloe", "Layla", "Mila", "Nora", "Hazel", "Madison", "Ellie", "Lily", "Nova", "Isla", "Grace", "Violet", "Aurora", "Riley", "Zoey", "Willow", "Emilia", "Stella", "Zoe", "Lillian", "Paisley", "Elena", "Naomi", "Maya", "Natalie", "Kinsley", "Delilah", "Claire", "Audrey", "Aaliyah", "Ruby", "Brooklyn", "Alice", "Aubrey", "Autumn", "Leilani", "Savannah", "Valentina", "Kennedy", "Madelyn", "Josephine", "Bella", "Skylar", "Genesis", "Sophie", "Hailey", "Sadie", "Natalia", "Quinn", "Caroline", "Allison", "Gabriella", "Anna", "Serenity", "Nevaeh", "Cora", "Ariana", "Emery", "Lydia", "Jade", "Sarah", "Daisey Maelani", "Chianaylee Charelle", "Bianca Aurellia", "Xynavia Ellina", "Agatha Kinaya", "Grizella Jennie", "Jjavorka Zyavanca", "Coupellya Rummie", "Jesslyn Abrelian Lyora", "Stevanya Anastasya", "Amora Brianna", "Xavier Eversya", "Vellyna Anastasya", "Kimberly Alvera", "Clara Rechellia", "Natalie Putri", "Queenza Asley Zarina", "Lily Seravina", "Evelyn Alexandria Diaz", "Alivia", "Noga", "Lilith", "Raven", "Ophelia", "Morgana", "Isolde", "Selene", "Celeste", "Astrid", "Valeria", "Seraphina", "Elysia", "Belladonna", "Thalora", "Zephyra", "Rowena", "Morrigan", "Evelynne", "Calista", "Vespera", "Dravenna", "Nyxara", "Aeloria", "Vesperyn", "Thornea", "Isolyne", "Valoryn", "Lyraen", "Zorya", "Zarael", "Sable", "Zyla", "Raina", "Kaira", "Azra", "Luxa", "Kaelith", "Vyxen", "Zeva", "Amarae", "Calveria", "Lythia", "Maelis", "Valdria", "Nerisse", "Morveth", "Thalisse", "Zavara", "Syvra", "Zephra", "Noctraea", "Carmorra", "Delyra", "Lothira", "Sorrynne", "Zayra", "Zyrnelle", "Ravelle", "Xyla", "Velra", "Morvyn", "Vexia", "Sorelle", "Thalynra", "Zavryn", "Ravenelle", "Velaria", "Vesperynne", "Nyvara", "Morvenne", "Kalyra", "Sorvella", "Zevra", "Thaloria", "Morwynn", "Vyrella", "Elaris", "Zavelle", "Samyra Ilexis Allinger", "Yuritzia Philosa Maitano", "Felika Ibiza Ololufemi", "Roemary Bubniak", "Siarra Jamantha Kalachasma", "Briyelle Lisseth Sullivan", "Ramiyah Jassely", "Geulah Bichara Abderraouf", "Pheoba Leininger", "Aaralyn Pescha", "Carlosa Ellean Jovenica", "Ryliea Melodith Payman", "Ebonesia Auxford", "Kashieca Veneshia Glender", "Casmerina Patell", "Lolanthe Kinney", "Radina Astherielle Mullen", "Karele Onnely", "Cilena Pegula Ferez", "Bridgeth Mayten Demerest", "Recilia Sterle", "Chiona Tokunbo", "Tedra Ortencia Lastimosa", "Kaileen Rebant", "Spanya Gladith Jackendy", "Megi Ellyona Hereniko", "Cimorene Tynlee Sirlin", "Sarra Yochem", "Mazekeen Idrena Westphal", "Zhavira Keyvara Axlelyn", "Alettha Xaviera Levannia", "Rachel Nathallia", "Ruby Chellsy Athala Zamora", "Gracella Vellishia Exelyn", "Jesslyne Vellyncia Xavelleyn", "Dyxie Dashhara Ileanorya", "Anantha Grizellyn Refloxa Axyl", "Starlla Gabriella Anatasya", "Jjoxiel Clara Leovarnost", "Lyora Rubyjane Alexandra", "Gracelya Tamara Aldebaran", "Vyora Queensha Arabelle", "Aletta Vanesya Aldebaran", "Jjovanka Graziolla", "Shulla Graxdista", "Ashyfora Diana Ardani", "Astrid Daisy Queen", "Atasya Shaquina Alesha", "Athaya Arrani Zevannya", "Atreisa Tsania Wendysa", "Annetha Lyncia Freya Azyuna", "Claire Verronita Azlyn", "Gabriella Agatha Marvelly", "Claudia Jesslyn Alexandra", "Evelyn Queenza Chrystover", "Xyzena Vaxelyn Dealova", "Claudia Agatha Zeehandelar", "Chelsy Fermonica Zamora", "Nathalie Veronica", "Keyvara Vellyncia", "Argaxella Fermonica", "Zylvanxa Loreana Roselind", "Varanez Zerlyana", "Scarlett Jjoxaviel", "Fionna Xviersa Catleena", "Clarissa Axyara Margatha", "Viona Athania Agatha", "Stevania Xavellya Alexandra", "Queena Amora Vellyxia", "Rosalia Christina Aguilera", "Vara Yunezza Alyvina", "Veranda Jezarella", "Qorryn Zellysta", "Sherry Renatha Yurena", "Zireina Almoera Radellia", "Dealova Xeriyna", "Yuena Qrestella", "Hira Dezylla Queeryna", "Redista Xera Aderyana", "Ghea Prazella", "Ghaviell Arenna", "Grida Freyanika", "Leonhart Razella", "Aryna Yurieda", "Floera Reelyna", "Keyxana Alvaro", "Haryna Cellania", "Yurena Quereta"];
+const NAMA_COWOK=["Anandika Elvanza", "Aliano Grenald Jivano", "Brian Arielanda Renandy", "Christian Jiandra Vernan", "Chanza Marhenza", "Davinno Alvian Mahendra", "Devin Herinza Erlinvio", "Erlan Harmazha Gemilang", "Fero Pramoedya Anggadyo", "Geryan Attala Marhandra", "Hanieza Pramandya", "I Cakra Frenzha", "Jericho Emilan Draco", "Kevan Aenindyga", "Levanno Anggara Gahensa", "Leon Gamalio", "Marelvin Zenincho", "Moreno Harzanandya", "Nareza Jarelco Finlyan", "Raden Herlangga Anankara", "Raven Mohanza Eldryan", "Reon Zarcio Leandreo", "Varen Ellian Ryanza", "Verion Juandio Marhefin", "Edward", "Cadmael", "Easton", "Kai", "Max", "Weston", "Beau", "Maxim", "Altev", "Eldridge", "Fox", "Madhiaz", "Ford", "Wolfe", "Nolan", "Mack", "Leo", "Emmet", "Maverick", "Mild", "Franco", "Haes", "Phoenix", "Hart", "Crew", "Arlo", "Gideon", "Clay", "Chandra", "Harvey", "Claude", "Errand", "Lorenzo", "Vance", "Zayn", "Hartley", "Scout", "Montelfaco", "Bridge", "Zade", "Caden", "Ramsey", "Vock", "Hastings", "Oakland", "Bjorn", "Noah", "Copeland", "Wilde", "Jasper", "Wiley", "Vodka", "Camden", "Foster", "Wizard", "Grev", "Ryder", "Hasaye", "Asher", "Devereaux", "Cyrus", "Kendrick", "Vork", "Kenzo", "Jetro", "Tage", "Axel", "Van", "Marjorie", "Chip", "Zealand", "Paul", "Shawn", "Káii Nátsukii", "Rénn Kázuki", "Yukii Sátsuki", "Jásper Ernèst", "Alfréd Archiée", "Cálvin Wáltér", "Lukeé Jáiden", "Ezrá Ezékiel", "Eván Milés", "Káyden Fiyomii", "Finn Bráyden", "Nowén Ethán", "Adrián El Liám", "Záne Eáston", "Lucáa Firélle", "Máven Zéta", "Márf Lindséy", "Háru Ryukaá", "Kimmi Sátoshii", "Návy Azáire", "Elvin Dráven", "Erlán Huxléy", "Járvis Priceé", "Liam", "Oliver", "Elijah", "James", "William", "Benjamin", "Lucas", "Henry", "Theodore", "Jack", "Levi", "Alexander", "Jackson", "Mateo", "Daniel", "Michael", "Mason", "Sebastian", "Ethan", "Logan", "Owen", "Samuel", "Jacob", "Aiden", "John", "Joseph", "Wyatt", "David", "Luke", "Julian", "Hudson", "Grayson", "Matthew", "Ezra", "Gabriel", "Carter", "Isaac", "Jayden", "Luca", "Caleb", "Christopher", "Ezekiel", "Miles", "Jaxon", "Isaiah", "Andrew", "Joshua", "Nathan", "Adrian", "Cameron", "Santiago", "Eli", "Aaron", "Ryan", "Angel", "Cooper", "Waylon", "Christian", "Landon", "Colton", "Roman", "Brooks", "Jonathan", "Robert", "Jameson", "Ian", "Everett", "Greyson", "Wesley", "Jeremiah", "Hunter", "Leonardo", "Jordan", "Jose", "Bennett", "Silas", "Nicholas", "Nyah Kimsey", "LJ Allinger", "Hiliel Cyche Sussman", "Rowin Xernon Matthams", "Ceamus Stazzone", "Mascen Butlag", "Davian Famador", "Chasel Tatumn Oakton", "Amrie Habas Abanikanda", "Makory Varshanie", "Yonji Alduin Himaru", "Vertis Madison", "Wylow Rodenborn", "Keyon Quakity Respick", "Taiyari Ireti Manoga", "Leydin Novak", "Renjo Mattis Braheim", "Kaegen Satchmore", "Reshail Dakshiv", "Sethaniel Gonzales", "Joelien Steimel", "Adhyam Sharvik", "Maben Eresmas Hursky", "Serick Mexan", "Xavi Alazar Lemongelo", "Zonie Arcadious Reydecel", "Billon Gyo Nordos", "Jamey Zimos", "Bertony Shayne Rovertown"];
+(()=>{const have=new Set(D.map(d=>d[0]));const add=(arr,g)=>arr.forEach(n=>{if(!have.has(n)){have.add(n);D.push([n,g,"Belum diisi","Belum diisi","Belum ada arti yang ditulis.",""])}});add(NAMA_CEWEK,"P");add(NAMA_COWOK,"L")})();
+const $=i=>document.getElementById(i);
+const LANG=["Arab","Jawa","Sunda","Sansekerta","Inggris","Korea","Jepang"];
+const GN={L:"Cowok",P:"Cewek",U:"Unisex"};
+const MO=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const Z=[[1,19,"Capricorn","tekun"],[2,18,"Aquarius","mandiri"],[3,20,"Pisces","lembut"],[4,19,"Aries","berani"],[5,20,"Taurus","tenang"],[6,20,"Gemini","cerdas"],[7,22,"Cancer","hangat"],[8,22,"Leo","pemimpin"],[9,22,"Virgo","teliti"],[10,22,"Libra","adil"],[11,21,"Scorpio","kuat"],[12,21,"Sagitarius","ceria"]];
+const CK={d:[["Muhammad","terpuji"],["Aurel","emas"],["Naura","cahaya"],["Kenzo","sehat dan kuat"],["Callista","paling indah"],["Ezra","penolong"],["Raka","bulan purnama"],["Vivienne","hidup"]],t:[["Arka","matahari"],["Pradana","utama"],["Janisa","pemberian"],["Windana","angin"],["Gemilang","cemerlang"],["Samantha","pendengar"],["Nathania","karunia"]],b:[["Pratama","yang pertama"],["Maheswara","Yang Maha Agung"],["Angkasa","langit luas"],["Queena","ratu"],["Jasmine","melati"],["Celestine","surgawi"]]};
+const WM={};[...CK.d,...CK.t,...CK.b].forEach(w=>WM[w[0]]=w[1]);
+const TR=["Arka Pradana Maheswara","Naura","Kayla","Axel","Callista","Elang"];
+const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},r(k){try{localStorage.removeItem(k)}catch(e){}}};
+let favs=LS.g("sn_fav",[]),user=LS.g("sn_user",null),LET="Semua",genRes=[],busy=false,tt;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const find=n=>D.find(d=>d[0]===n);
+const lenOf=n=>{const c=n.replace(/ /g,"").length;return c<=8?"Pendek":c<=14?"Sedang":"Panjang"};
+const wa=d=>"https://wa.me/?text="+encodeURIComponent("Sayang, gimana kalau anak kita namanya "+d[0]+"? "+d[4]);
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function legacyCopy(t){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast("Tersalin: "+t)}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Tersalin: "+t),()=>legacyCopy(t))}else legacyCopy(t)}
+
+function cardHTML(d,x=""){return `<article class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><div class="acts"><button class="btn sm${favs.includes(d[0])?" on":""}" data-a="love" data-n="${d[0]}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${d[0]}">Salin</button><button class="btn sm" data-a="det" data-n="${d[0]}">Detail</button>${x}</div></article>`}
+
+function list(){const q=$("s").value.trim().toLowerCase(),g=$("fg").value,lg=$("flg").value,rl=$("frl").value,pj=$("fpj").value;return D.filter(d=>(!q||(d[0]+" "+d[4]+" "+d[5]).toLowerCase().includes(q))&&(LET==="Semua"||d[0][0]===LET)&&(g==="Semua"||d[1]===g)&&(lg==="Semua"||d[2]===lg)&&(rl==="Semua"||d[3]===rl||d[3]==="Umum")&&(pj==="Semua"||lenOf(d[0])===pj)).sort((a,b)=>a[0].localeCompare(b[0],"id"))}
+function drawList(){const r=list();$("cnt").textContent=(LET==="Semua"?"Semua nama":"Nama awalan "+LET)+": "+r.length+" nama";$("grid").innerHTML=r.length?r.map(d=>cardHTML(d)).join(""):'<p class="lead">Belum ada yang cocok. Coba kurangi filternya.</p>'}
+function drawGen(){$("gres").innerHTML=genRes.map(d=>cardHTML(d)).join("")}
+function drawFav(){const fv=favs.map(find).filter(Boolean);$("fc").textContent=fv.length;$("favs").innerHTML=fv.length?fv.map(d=>cardHTML(d,`<a class="btn sm fill" target="_blank" rel="noopener" href="${wa(d)}">Kirim ke Pasangan</a>`)).join(""):'<p class="lead">Belum ada favorit. Pencet Love di nama yang kamu suka.</p>';$("cmpBox").innerHTML=fv.length>1?`<h3 style="margin:28px 0 10px">Bandingkan dua nama</h3><div class="filters"><select id="c1">${fv.map(d=>`<option>${d[0]}</option>`).join("")}</select><select id="c2">${fv.map((d,i)=>`<option${i===1?" selected":""}>${d[0]}</option>`).join("")}</select></div><div id="cmp" class="grid"></div>`:"";if(fv.length>1)cmpShow()}
+function cmpShow(){const a=find($("c1").value),b=find($("c2").value);$("cmp").innerHTML=[a,b].map(d=>`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`).join("")}
+function openDet(n){const d=find(n);if(!d)return;const mirip=D.filter(x=>x!==d&&x[0][0]===d[0][0]).slice(0,3).map(x=>x[0]).join(", ")||"belum ada";$("detBox").innerHTML=`<button class="x" data-close aria-label="Tutup">×</button><div class="meta">${GN[d[1]]} · ${d[2]} · Cocok untuk agama: ${d[3]}</div><h2 style="margin-top:6px">${d[0]}</h2><p><b>Arti.</b> ${d[4]}</p><p><b>Asal bahasa.</b> ${d[2]}</p><p><b>Sifat.</b> ${d[5]}</p><p><b>Nama mirip.</b> ${mirip}</p><div class="acts"><button class="btn sm${favs.includes(n)?" on":""}" data-a="love" data-n="${n}">♥ Love</button><button class="btn sm" data-a="copy" data-n="${n}">Salin</button></div>`;$("mDet").classList.add("open")}
+function refresh(){drawList();drawGen();drawFav()}
+function act(a,n){if(a==="love"){favs=favs.includes(n)?favs.filter(x=>x!==n):favs.concat(n);LS.s("sn_fav",favs);toast(favs.includes(n)?"Masuk favorit":"Dihapus dari favorit");refresh()}else if(a==="copy")copy(n);else if(a==="det")openDet(n)}
+
+function gen(){const g=$("gg").value,lg=$("gl").value,a=$("ga").value,h=$("gh").value;const sc=d=>[g&&d[1]===g,lg&&d[2]===lg,a&&(d[4]+" "+d[5]).toLowerCase().includes(a),h&&d[0][0]===h].filter(Boolean).length;genRes=shuffle(D).sort((x,y)=>sc(y)-sc(x)).slice(0,10);drawGen()}
+function go(){if(busy)return;busy=true;const s=$("slot");let t=0;const iv=setInterval(()=>{s.textContent=D[Math.floor(Math.random()*D.length)][0];if(++t>=14){clearInterval(iv);gen();s.textContent="Nih, "+genRes.length+" nama buat kamu.";busy=false}},60)}
+
+function kom(){const d=$("kd").value,t=$("kt").value,b=$("kb").value;if(!d||!t||!b){$("kres").innerHTML='<p class="lead">Pilih ketiga kolomnya dulu ya.</p>';return}$("kres").innerHTML=`<div class="card"><div class="meta">Hasil gabungan</div><h3>${d} ${t} ${b}</h3><p>Kalo digabung jadi: ${WM[d]}, ${WM[t]}, lalu ${WM[b]}. Coba dibaca keras-keras dulu, biar kerasa cocok atau nggak.</p></div>`}
+function komAcak(){["kd","kt","kb"].forEach((id,i)=>{const arr=[CK.d,CK.t,CK.b][i];$(id).value=arr[Math.floor(Math.random()*arr.length)][0]});kom()}
+
+function cek(){const q=$("ck").value.trim().toLowerCase(),r=$("ckr");if(!q){r.textContent="Ketik dulu namanya ya.";return}const d=D.find(x=>x[0].toLowerCase()===q)||D.find(x=>x[0].toLowerCase().split(" ").includes(q));if(!d){r.textContent="Nama itu belum ada di database SaranNama. Coba nama lain, atau pakai kolom pencarian di atas.";return}r.innerHTML=`<div class="card"><div class="meta">${GN[d[1]]} · ${d[2]}</div><h3>${d[0]}</h3><p>${d[4]}</p><p><b>Sifat:</b> ${d[5]}</p></div>`}
+
+function zod(){const v=$("tl").value,r=$("zr");if(!v){r.innerHTML="";return}const[,mo,dy]=v.split("-").map(Number);const z=Z.find(x=>mo<x[0]||(mo===x[0]&&dy<=x[1]))||Z[0];const rec=shuffle(D.filter(d=>d[5].includes(z[3]))).concat(shuffle(D.filter(d=>!d[5].includes(z[3])))).slice(0,6);r.innerHTML=`<p>Anak lahir ${MO[mo-1]}, <b>${z[2]}</b>. Cocoknya nama yang artinya <b>${z[3]}</b>.</p><div class="grid">${rec.map(d=>cardHTML(d)).join("")}</div>`}
+
+function drawUser(){$("wn").textContent=user?user.n:"Daftar / Masuk";$("av").textContent=user?user.n[0].toUpperCase():"?"}
+
+$("lets").innerHTML=["Semua",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((x,i)=>`<button data-l="${x}"${i?"":' class="on"'}${x!=="Semua"&&!D.some(d=>d[0][0]===x)?" disabled":""}>${x}</button>`).join("");
+$("flg").innerHTML='<option>Semua</option>'+LANG.map(x=>`<option>${x}</option>`).join("");
+$("gl").innerHTML='<option value="">Semua</option>'+LANG.map(x=>`<option>${x}</option>`).join("");
+$("gh").innerHTML='<option value="">Semua</option>'+[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(x=>`<option>${x}</option>`).join("");
+["kd","kt","kb"].forEach((id,i)=>$(id).innerHTML=`<option value="">${["Depan","Tengah","Belakang"][i]}</option>`+[CK.d,CK.t,CK.b][i].map(w=>`<option>${w[0]}</option>`).join(""));
+$("tr").innerHTML=TR.map(n=>`<button class="tcard" data-a="det" data-n="${n}"><span class="ini">${n[0]}</span>${n}</button>`).join("");
+
+document.addEventListener("click",e=>{const m=e.target.closest(".modal");if(m&&(e.target===m||e.target.hasAttribute("data-close"))){m.classList.remove("open");return}const a=e.target.closest("[data-a]");if(a){act(a.dataset.a,a.dataset.n);return}const l=e.target.closest("[data-l]");if(l){LET=l.dataset.l;document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b===l));drawList()}});
+document.addEventListener("change",e=>{if(e.target.id==="c1"||e.target.id==="c2")cmpShow()});
+$("s").addEventListener("input",drawList);
+["fg","flg","frl","fpj"].forEach(i=>$(i).addEventListener("change",drawList));
+$("genBtn").onclick=go;$("reBtn").onclick=go;
+["kd","kt","kb"].forEach(i=>$(i).addEventListener("change",kom));
+$("kBtn").onclick=komAcak;
+$("ckBtn").onclick=cek;$("ck").addEventListener("keydown",e=>{if(e.key==="Enter")cek()});
+$("tl").addEventListener("change",zod);
+$("who").onclick=()=>{$("lnOut").hidden=!user;$("mLogin").classList.add("open")};
+$("lnGo").onclick=()=>{const n=$("lnName").value.trim();if(!n){toast("Isi nama panggilan dulu ya");return}user={n:n,e:$("lnMail").value.trim()};LS.s("sn_user",user);drawUser();$("mLogin").classList.remove("open");toast("Halo, "+n+"!")};
+$("lnOut").onclick=()=>{user=null;LS.r("sn_user");drawUser();$("mLogin").classList.remove("open");toast("Kamu sudah keluar")};
+
+drawList();drawFav();drawUser();

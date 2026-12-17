@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaranNama - Saran Nama Anak</title>
+<meta name="claude:search" content="SaranNama adalah website saran nama anak dalam bahasa Indonesia. Pengunjung bisa mencari nama lewat arti, huruf awal, asal bahasa, agama, dan panjang nama, lalu menyimpan favorit, mengacak nama, mengecek arti nama, dan mencari nama dari tanggal lahir. Tampilannya krem, hangat, dan bergaya majalah. Nama lain: nama bayi, arti nama anak, generator nama.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo" href="#beranda">Saran<em>Nama</em></a>
+<nav><a href="#beranda">Beranda</a><a href="#generator">Generator</a><a href="#trending">Trending</a><a href="#favorit">Favorit <span id="fc">0</span></a></nav>
+<button class="btn sm" id="who"><span class="ini" id="av">?</span><span id="wn">Daftar / Masuk</span></button>
+</header>
+<main>
+<section id="beranda" class="hero">
+<span class="star" style="top:26px;left:4px">✦</span>
+<span class="star" style="top:120px;right:30px;font-size:1rem">✦</span>
+<div class="sticker">Gratis. Nggak usah pusing.</div>
+<h1>Namanya siapa <em>nanti?</em></h1>
+<p class="lead">Bukan cuma nama bagus, tapi nama yang ada artinya.</p>
+<p class="hint">Bingung nyari nama? Santai, cari di sini aja.</p>
+<input id="s" class="big" type="search" placeholder="Cari nama / arti... misal: pemberani, rezeki, cantik" aria-label="Cari nama atau arti">
+<div id="lets" class="letters"></div>
+<div class="filters">
+<select id="fg" aria-label="Jenis kelamin"><option value="Semua">Semua jenis kelamin</option><option value="L">Cowok</option><option value="P">Cewek</option><option value="U">Unisex</option></select>
+<select id="flg" aria-label="Asal bahasa"></select>
+<select id="frl" aria-label="Agama"><option>Semua</option><option>Islam</option><option>Kristen</option><option>Hindu</option><option>Budha</option><option>Katolik</option></select>
+<select id="fpj" aria-label="Panjang nama"><option>Semua</option><option>Pendek</option><option>Sedang</option><option>Panjang</option></select>
+</div>
+<p class="lead" id="cnt"></p>
+<h2>Ini nih yang cocok</h2>
+<div id="grid" class="grid"></div>
+</section>
+
+<section id="generator">
+<h2>Nggak usah pusing, biar kami yang kocok</h2>
+<p class="lead">Pilih yang penting aja, sisanya biar acak.</p>
+<div class="panel">
+<div class="filters">
+<select id="gg" aria-label="Cowok atau cewek"><option value="">Cowok / Cewek</option><option value="L">Cowok</option><option value="P">Cewek</option><option value="U">Unisex</option></select>
+<select id="gl" aria-label="Asal bahasa"></select>
+<select id="ga" aria-label="Arti"><option value="">Arti</option><option value="berani">Berani</option><option value="cahaya">Cahaya</option><option value="tenang">Tenang</option><option value="cerdas">Cerdas</option><option value="hangat">Hangat</option><option value="kuat">Kuat</option><option value="lembut">Lembut</option><option value="ceria">Ceria</option><option value="rezeki">Rezeki</option><option value="cantik">Cantik</option></select>
+<select id="gh" aria-label="Huruf depan"></select>
+</div>
+<div class="acts"><button class="btn fill" id="genBtn">Generate</button><button class="btn" id="reBtn">Acak Lagi</button></div>
+<p class="slot" id="slot">Pilih filter, lalu pencet Generate.</p>
+</div>
+<div id="gres" class="grid"></div>
+</section>
+
+<section id="kombinasi">
+<h2>Coba gabungin, pas nggak?</h2>
+<p class="lead">Pilih depan, tengah, dan belakang. Hasilnya langsung muncul.</p>
+<div class="panel">
+<div class="filters">
+<select id="kd" aria-label="Nama depan"></select>
+<select id="kt" aria-label="Nama tengah"></select>
+<select id="kb" aria-label="Nama belakang"></select>
+</div>
+<div class="acts"><button class="btn" id="kBtn">Coba Kombinasi Lain</button></div>
+<div id="kres" style="margin-top:14px"></div>
+</div>
+</section>
+
+<section id="cek">
+<h2>Udah punya nama? Cek artinya di sini.</h2>
+<div class="row"><input id="ck" placeholder="Ketik nama, misal: Kayla" aria-label="Nama yang mau dicek"><button class="btn fill" id="ckBtn">Cek</button></div>
+<div id="ckr" style="margin-top:14px"></div>
+</section>
+
+<section id="zodiak">
+<h2>Lahir bulan apa? Kita cocokin sama zodiaknya.</h2>
+<div class="panel tilt">
+<label>Tanggal lahir<input id="tl" type="date" style="margin-top:6px"></label>
+<div id="zr" style="margin-top:16px"></div>
+</div>
+</section>
+
+<section id="trending">
+<h2>Lagi banyak dicari</h2>
+<p class="lead">Pilihan kurasi dari database kami.</p>
+<div id="tr" class="tr"></div>
+</section>
+
+<section id="favorit">
+<h2>Favorit kamu</h2>
+<div id="favs" class="grid"></div>
+<div id="cmpBox"></div>
+</section>
+
+<section id="faq">
+<h2>Pertanyaan yang sering muncul</h2>
+<details><summary>Apakah gratis?</summary><p>Gratis. Nggak ada biaya tersembunyi, nggak perlu bayar buat lihat arti nama.</p></details>
+<details><summary>Apakah artinya akurat?</summary><p>Nama dari bahasa Arab, Sansekerta, atau Jawa diambil dari makna katanya. Nama gabungan atau karangan lebih ke harapan, jadi anggap sebagai gambaran, bukan arti baku.</p></details>
+<details><summary>Bisa dipakai untuk nama RP / samaran?</summary><p>Bisa buat nama karakter roleplay, nama samaran, atau sekadar inspirasi. Untuk dokumen resmi, cek lagi aturan pencatatan sipil di daerahmu.</p></details>
+<details><summary>Data saya aman?</summary><p>Favorit dan data login cuma disimpan di browser kamu. Nggak ada server kami yang nyimpen. Login di sini masih dummy, jadi cuma buat tampilan.</p></details>
+</section>
+</main>
+
+<footer>
+<div class="logo">SaranNama</div>
+<p>Dibikin di Bandung, buat calon orang tua yang lagi bingung nyari nama.</p>
+<p><a href="#">Tentang</a><a href="#">Kebijakan Privasi</a><a href="#">Kontak</a></p>
+<p>© 2026 SaranNama</p>
+</footer>
+
+<div class="modal" id="mLogin"><div class="box">
+<h3>Masuk / Daftar</h3>
+<p class="lead">Ini cuma tampilan dummy. Data disimpan di browser kamu aja.</p>
+<div class="stack"><input id="lnName" placeholder="Nama panggilan"><input id="lnMail" type="email" placeholder="Email"><input id="lnPass" type="password" placeholder="Kata sandi"></div>
+<div class="acts"><button class="btn fill" id="lnGo">Masuk</button><button class="btn" id="lnOut" hidden>Keluar</button><button class="btn" data-close>Tutup</button></div>
+</div></div>
+
+<div class="modal" id="mDet"><div class="box" id="detBox"></div></div>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

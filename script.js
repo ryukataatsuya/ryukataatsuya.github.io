@@ -320,3 +320,40 @@ function showV3(){if(location.hash!=="#"+V3)return;document.querySelectorAll(".v
 addEventListener("hashchange",showV3);
 showV3();
 })();
+
+(function(){
+if(document.getElementById("fgFontList"))return;
+const fsec=$("font");
+if(!fsec)return;
+const GFONTS=["Arial","Helvetica","Times New Roman","Georgia","Garamond","Cormorant Garamond","Baskerville","Playfair Display","Lora","Merriweather","EB Garamond","Libre Baskerville","Crimson Text","PT Serif","Roboto Serif","Noto Serif","Source Serif","Spectral","Bitter","Zilla Slab","Roboto","Open Sans","Lato","Montserrat","Poppins","Inter","Nunito","Quicksand","Raleway","Work Sans","DM Sans","Manrope","Outfit","Plus Jakarta Sans","Urbanist","Lexend","Mulish","Karla","Figtree","Archivo","Oswald","Bebas Neue","Anton","Barlow","PT Sans","Noto Sans","Source Sans","Fira Sans","Ubuntu","Rubik","Josefin Sans","Cabin","Hind","Pacifico","Great Vibes","Dancing Script","Caveat","Satisfy","Cookie","Shadows Into Light","Kalam","Indie Flower","Patrick Hand","Cormorant","Cinzel","Marcella","Italiana","Celine","Belove","Camorra","Ayselle","Classy Marisa","Lovely May","Aesthetic","Butterflies","Lovely Home","Honey","Choco","Cloudy","Bubble","Cream","Milky","Kawaii","Mochi","Puffy","Bubblegum Sans","Baloo 2","Fredoka","Comfortaa","Varela Round","Chewy","Luckiest Guy","Titan One","Lobster","Abril Fatface","DM Serif Display","Prata","Yeseva One","Fraunces","Unbounded","Syne","Clash Display","Glacial Indifference","Lovelo","Ransel","Shrikhand","Alfa Slab One","Bungee","Monoton","Courier New","JetBrains Mono","Fira Code","Space Mono","IBM Plex Mono","Major Mono","Cutive Mono","VT323","Special Elite","Cinzel Decorative","Pirata One","UnifrakturMaguntia","Grenville","Old London","Blackletter","Gothic","Medieval"];
+const SYSFONTS=["Arial","Helvetica","Times New Roman","Georgia","Garamond","Baskerville","Courier New"];
+const GMAP={"Source Serif":"Source Serif 4","Source Sans":"Source Sans 3","Major Mono":"Major Mono Display"};
+const GLOADED=new Set();
+const FALLBACK=', system-ui, sans-serif';
+function loadGFont(name){
+ if(SYSFONTS.indexOf(name)>=0||GLOADED.has(name))return;
+ GLOADED.add(name);
+ const l=document.createElement("link");
+ l.rel="stylesheet";
+ l.href="https://fonts.googleapis.com/css2?family="+encodeURIComponent(GMAP[name]||name).replace(/%20/g,"+")+"&display=swap";
+ (document.head||document.body).appendChild(l);
+}
+const sampleTxt=()=>(($("fgIn").value||"").trim()||"Nama kamu");
+function gfRow(name){
+ const li=document.createElement("li");li.className="frow";
+ const box=document.createElement("div");
+ const lab=document.createElement("small");lab.className="meta";lab.textContent=name;
+ const smp=document.createElement("div");smp.className="ftext";smp.dataset.gf=name;smp.style.fontFamily='"'+name+'"'+FALLBACK;smp.textContent=sampleTxt();
+ box.appendChild(lab);box.appendChild(smp);
+ const btn=document.createElement("button");btn.className="btn sm";btn.textContent="Salin CSS";btn.dataset.fc='font-family: "'+name+'"'+FALLBACK+';';
+ li.appendChild(box);li.appendChild(btn);
+ return {li:li,smp:smp};
+}
+const head=document.createElement("h3");head.className="v2h";head.textContent="Gaya font";
+const note=document.createElement("p");note.className="lead";note.textContent="Teks kamu tampil dengan font di bawah. Salin CSS untuk dipakai di situsmu. Font yang tidak tersedia di perangkat atau Google Fonts akan tampil dengan font cadangan.";
+const fl=document.createElement("ul");fl.id="fgFontList";fl.className="fonts";
+fsec.appendChild(head);fsec.appendChild(note);fsec.appendChild(fl);
+const GIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadGFont(e.target.dataset.gf);GIO.unobserve(e.target)}}),{rootMargin:"300px"}):null;
+GFONTS.forEach(n=>{const r=gfRow(n);fl.appendChild(r.li);if(GIO)GIO.observe(r.smp);else loadGFont(n)});
+$("fgIn").addEventListener("input",()=>{const s=sampleTxt();document.querySelectorAll(".ftext[data-gf]").forEach(el=>{el.textContent=s})});
+})();

@@ -295,6 +295,8 @@ function drawTrend(){const src=sharedTotals||trendMine;const rows=Object.keys(sr
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;dbRef=db;db.collection("picks").onSnapshot(snap=>{if(snap.metadata.fromCache)return;const tot={};snap.docs.forEach(d=>{const v=(d.data()||{}).v||{};Object.keys(v).forEach(n=>{const x=v[n]||{};const t=tot[n]||(tot[n]={c:0,f:0});t.c+=Number(x.c)||0;t.f+=Number(x.f)||0})});sharedTotals=tot;if(!sharedReady){sharedReady=true;if(Object.keys(trendMine).length)pushTrend()}drawTrend()},()=>{})}catch(e){}})();
 drawTrend();
 
+
+
 (function(){
 const V3="v3Nm";
 if(document.getElementById(V3))return;

@@ -408,7 +408,3 @@ const GIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEa
 GFONTS.forEach(n=>{const r=gfRow(n);fl.appendChild(r.li);if(GIO)GIO.observe(r.smp);else loadGFont(n)});
 $("fgIn").addEventListener("input",()=>{const s=sampleTxt();document.querySelectorAll(".ftext[data-gf]").forEach(el=>{el.textContent=s})});
 })();
-
-update Banner: ganti jadi Gallery 1 foto + 1 video
-
-Co-Authored-By: Claude <noreply@anthropic.com>

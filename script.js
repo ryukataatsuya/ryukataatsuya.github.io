@@ -201,7 +201,7 @@ $("lnOut").onclick=()=>{user=null;LS.r("sn_user");drawUser();$("mLogin").classLi
 
 drawList();drawFav();drawUser();
 const revealObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12}):null;
-function observeVisibleContent(){if(!revealObserver)return;document.querySelectorAll(".view.on > *, .view.on .card, .view.on details, .view.on .gallery-card").forEach(el=>{if(!el.dataset.reveal){el.dataset.reveal="";revealObserver.observe(el)}})}
+function observeVisibleContent(){if(!revealObserver)return;document.querySelectorAll(".view.on > *, .view.on details, .view.on .gallery-card").forEach(el=>{if(!el.dataset.reveal){el.dataset.reveal="";revealObserver.observe(el)}})}
 function route(){const h=(location.hash||"#beranda").slice(1);const p=["beranda","generator","kombinasi","cek","zodiak","trending","favorit","tentang","kebijakan-privasi","kontak","v2Nm","font","profil"].includes(h)?h:"beranda";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===p));closeDrawer();document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+p));if(p==="favorit")drawFav();window.scrollTo(0,0);observeVisibleContent()}
 addEventListener("hashchange",route);route();
 $("burger").onclick=openDrawer;
@@ -294,6 +294,7 @@ function drawV2(){
  }).join("");
  const girl=`<h3 class="v2h">GIRL (ide nickname)</h3><ul class="ide">${V2G.map(s=>`<li><span>${escH(s)}</span><button class="btn sm" data-a="copy" data-n="${escH(s)}">Salin</button></li>`).join("")}</ul>`;
  $("v2list").innerHTML=secs+girl;
+  drawList();
 }
 drawV2();
 let trendMine=LS.g("sn_trend",{}),sharedTotals=null,dbRef=null,sharedReady=false,pushing=false,dirty=false;

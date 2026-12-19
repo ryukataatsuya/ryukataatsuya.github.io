@@ -1,27 +1,25 @@
 # SaranNama
 
-Website saran nama anak. Situs ini terdiri dari tiga file yang harus ada di folder yang sama: `index.html`, `style.css`, dan `script.js`.
+Website statis untuk mencari nama anak dalam bahasa Indonesia. Situs berjalan di GitHub Pages tanpa server atau proses build.
 
-## Cara upload ke GitHub Pages
+## File utama
 
-1. Buat repository baru di GitHub, atau pakai yang sudah ada.
-2. Upload **ketiga file** ini ke **root** repository yang sama:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-3. Buka **Settings > Pages**, pilih **Deploy from a branch**, lalu pilih branch `main` dan folder `/ (root)`. Klik **Save**.
-4. Tunggu 1–2 menit, lalu buka link Pages yang muncul.
+- `index.html` — struktur halaman
+- `style.css` — tampilan dan layout responsif
+- `script.js` — pencarian, fitur nama, profil, dan galeri
 
-Jangan upload file ZIP-nya, karena GitHub tidak membuka ZIP.
+Simpan ketiga file tersebut di root repository. Atur GitHub Pages untuk menerbitkan branch `main` dari folder `/ (root)`.
 
-## Kalau tampilannya berantakan
+## Mengedit galeri profil
 
-- Pastikan ketiga file ada di folder yang sama. Kalau hanya `index.html` yang terupload, halaman tampil tanpa gaya dan tombol tidak jalan.
-- Buka lewat jendela incognito, atau hapus cache browser untuk situs ini.
+Buka **Profil** dan masuk melalui formulir demo. Halaman profil menyediakan satu slot foto dan dua slot video. Tempel URL langsung `http://` atau `https://` ke file foto/video, lalu pilih **Simpan galeri**. Pengaturan galeri tersimpan di local storage browser tersebut dan tidak dibagikan ke pengunjung lain.
 
-## Catatan
+Slot video mendukung format yang dapat diputar browser, misalnya MP4 atau WebM. URL halaman hosting mungkin tidak bisa dipakai sebagai sumber media; gunakan URL langsung ke file.
 
-- File `.nojekyll` tidak wajib untuk situs ini, jadi boleh dilewati.
-- Di GitHub tidak ada penyimpanan bersama, jadi hitungan trending hanya dari browser masing-masing.
-- Hitungan trending bersama hanya ada di artefak claude.ai.
-- Situs ini tidak butuh server atau instalasi apa pun.
+## Privasi
+
+Favorit, data profil demo, dan URL galeri disimpan secara lokal di browser pengunjung. Formulir demo tidak membuat akun dan tidak mengirim kata sandi ke server. Baca halaman **Kebijakan Privasi** di situs untuk informasi lebih lanjut.
+
+## Lisensi dan keamanan
+
+Proyek ini menggunakan lisensi MIT; lihat [`LICENSE.md`](LICENSE.md). Untuk melaporkan masalah keamanan, lihat [`SECURITY.md`](SECURITY.md).

@@ -199,7 +199,9 @@ $("lnGo").onclick=()=>{const n=$("lnName").value.trim();if(!n){toast("Isi nama p
 $("lnOut").onclick=()=>{user=null;LS.r("sn_user");drawUser();$("mLogin").classList.remove("open");toast("Kamu sudah keluar")};
 
 drawList();drawFav();drawUser();
-function route(){const h=(location.hash||"#beranda").slice(1);const p=["beranda","generator","kombinasi","cek","zodiak","trending","favorit","tentang","kebijakan-privasi","kontak","v2Nm","font","profil"].includes(h)?h:"beranda";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===p));closeDrawer();document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+p));if(p==="favorit")drawFav();window.scrollTo(0,0)}
+const revealObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12}):null;
+function observeVisibleContent(){if(!revealObserver)return;document.querySelectorAll(".view.on > *, .view.on .card, .view.on details, .view.on .gallery-card").forEach(el=>{if(!el.dataset.reveal){el.dataset.reveal="";revealObserver.observe(el)}})}
+function route(){const h=(location.hash||"#beranda").slice(1);const p=["beranda","generator","kombinasi","cek","zodiak","trending","favorit","tentang","kebijakan-privasi","kontak","v2Nm","font","profil"].includes(h)?h:"beranda";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===p));closeDrawer();document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+p));if(p==="favorit")drawFav();window.scrollTo(0,0);observeVisibleContent()}
 addEventListener("hashchange",route);route();
 $("burger").onclick=openDrawer;
 
@@ -313,7 +315,7 @@ sec.id=V3;sec.className="view";
 sec.innerHTML=`<h2>v3Nm</h2><p class="lead">Update tambahan nickname. Seperti update sebelumnya, daftar ini dipisah ke halaman sendiri.</p>${html}`;
 document.querySelector("main").appendChild(sec);
 document.querySelector("nav").insertAdjacentHTML("beforeend",`<a href="#${V3}">v3Nm</a>`);
-function showV3(){if(location.hash!=="#"+V3)return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v===sec));document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+V3));window.scrollTo(0,0)}
+function showV3(){if(location.hash!=="#"+V3)return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v===sec));document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+V3));window.scrollTo(0,0);observeVisibleContent()}
 addEventListener("hashchange",showV3);
 showV3();
 })();
@@ -321,17 +323,18 @@ function openDrawer(){$("menu").classList.add("open");$("scrim").classList.add("
 function closeDrawer(){$("menu").classList.remove("open");$("scrim").classList.remove("on")}
 $("scrim").onclick=closeDrawer;
 $("dclose").onclick=closeDrawer;
-const BN_DEF=[{t:"Halo, teman!",c:"#E8A87C"},{t:"Nama favorit kamu",c:"#7A8B6F"}];
+const BN_DEF=[{type:"image",url:"https://ibb.co.com/BHyVkvkd"},{type:"video",url:""},{type:"video",url:""}];
 let banners=LS.g("sn_banner",BN_DEF);
-if(!Array.isArray(banners)||banners.length!==2)banners=BN_DEF;
-const HEXOK=c=>/^#[0-9a-f]{6}$/i.test(c)?c:"#E8A87C";
-function LUMA(c){const n=parseInt(HEXOK(c).slice(1),16);return .299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255)}
+if(!Array.isArray(banners)||banners.length!==3||banners.some((b,i)=>!b||b.type!==BN_DEF[i].type||typeof b.url!=="string"))banners=BN_DEF;
+function mediaURL(value){if(!value.trim())return"";try{const url=new URL(value,location.href);return url.protocol==="http:"||url.protocol==="https:"?url.href:""}catch{return""}}
 function drawProfile(){
  const pf=$("pfBody");if(!pf)return;
  if(!user){pf.innerHTML='<p class="lead">Kamu belum masuk. Masuk atau daftar dulu untuk melihat profil.</p><div class="acts"><button class="btn fill" id="pfLogin">Masuk / Daftar</button></div>';return}
- const bnHTML=banners.map(b=>{const col=HEXOK(b.c);return `<div class="bn" style="background:${col};color:${LUMA(col)<150?"#FFF8F0":"#2E2118"}"><div class="bn-t">${escA(b.t)}</div></div>`}).join("");
- const fld=banners.map((b,i)=>`<label class="fld">Teks banner ${i+1}<input id="bt${i}" maxlength="60" value="${escA(b.t)}"></label><label class="fld">Warna banner ${i+1}<input id="bc${i}" type="color" value="${HEXOK(b.c)}"></label>`).join("");
- pf.innerHTML=`<div class="pf-head"><span class="ini big">${escA(user.n.charAt(0).toUpperCase())}</span><div><b>${escA(user.n)}</b><br><small class="lead">${escA(user.e||"")}</small></div></div>${bnHTML}<h3 class="v2h">Edit banner</h3>${fld}<div class="acts"><button class="btn fill" id="bnSave">Simpan banner</button><button class="btn" id="pfOut">Keluar</button></div>`;
+ const bnHTML=banners.map((b,i)=>{const src=mediaURL(b.url);const label=i===0?"Foto utama":`Video ${i}`;const media=b.type==="image"?(src?`<img src="${escA(src)}" alt="Foto utama galeri" loading="lazy">`:'<div class="gallery-empty">Tambahkan URL foto</div>'):(src?`<video controls playsinline preload="metadata" src="${escA(src)}" aria-label="${label} galeri"></video>`:`<div class="gallery-empty">Tambahkan URL video ${i}</div>`);return `<figure class="gallery-card">${media}<figcaption>${label}<span class="media-status" aria-live="polite"></span></figcaption></figure>`}).join("");
+ const fld=banners.map((b,i)=>`<label class="fld">${i===0?"URL foto utama":`URL video ${i}`}<input id="media${i}" type="url" inputmode="url" placeholder="${i===0?"https://.../foto.jpg":"https://.../video.mp4"}" value="${escA(b.url)}" aria-label="${i===0?"URL foto utama":`URL video ${i}`}"></label>`).join("");
+ pf.innerHTML=`<div class="pf-head"><span class="ini big">${escA(user.n.charAt(0).toUpperCase())}</span><div><b>${escA(user.n)}</b><br><small class="lead">${escA(user.e||"")}</small></div></div><h3 class="v2h">Galeri banner</h3><div class="gallery-grid">${bnHTML}</div><p class="lead">Gunakan URL langsung ke file foto atau video (misalnya JPG, PNG, MP4, atau WebM).</p><h3 class="v2h">Edit galeri</h3>${fld}<div class="acts"><button class="btn fill" id="bnSave">Simpan galeri</button><button class="btn" id="pfOut">Keluar</button></div>`;
+ pf.querySelectorAll(".gallery-card img, .gallery-card video").forEach(media=>media.addEventListener("error",()=>{const status=media.parentElement.querySelector(".media-status");if(status)status.textContent="Media tidak dapat dimuat. Periksa URL langsung file.";media.remove()}));
+ observeVisibleContent();
 }
 const SCAP=[0x1D00,0x299,0x1D04,0x1D05,0x1D07,0xA730,0x262,0x29C,0x26A,0x1D0A,0x1D0B,0x29F,0x1D0D,0x274,0x1D0F,0x1D18,0x1EB,0x280,0xA731,0x1D1B,0x1D1C,0x1D20,0x1D21,0x78,0x28F,0x1D22];
 function fmap(t,U,L,D,X){X=X||{};return [...t].map(c=>{if(X[c])return X[c];const k=c.charCodeAt(0);if(c>="A"&&c<="Z")return String.fromCodePoint(U+k-65);if(c>="a"&&c<="z")return L==null?c:String.fromCodePoint(L+k-97);if(D!=null&&c>="0"&&c<="9")return String.fromCodePoint(D+k-48);return c}).join("")}
@@ -365,12 +368,13 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#menu a"))closeDrawer();
  if(e.target.closest("#pfLogin")){$("mLogin").classList.add("open");return}
  if(e.target.closest("#pfOut")){user=null;LS.r("sn_user");drawUser();drawProfile();toast("Kamu sudah keluar");return}
- if(e.target.closest("#bnSave")){banners=[0,1].map(i=>({t:($("bt"+i).value||"").trim().slice(0,60)||("Banner "+(i+1)),c:HEXOK($("bc"+i).value)}));LS.s("sn_banner",banners);drawProfile();toast("Banner disimpan");return}
+ if(e.target.closest("#bnSave")){const urls=[0,1,2].map(i=>($("media"+i).value||"").trim());if(urls.some(url=>url&&!mediaURL(url))){toast("URL media harus menggunakan http:// atau https://");return}banners=BN_DEF.map((item,i)=>({type:item.type,url:urls[i]}));LS.s("sn_banner",banners);drawProfile();toast("Galeri disimpan");return}
  if(e.target.closest("#lnGo"))setTimeout(drawProfile,0);
 });
 $("who").onclick=()=>{if(user){location.hash="#profil"}else{$("lnOut").hidden=true;$("mLogin").classList.add("open")}};
 addEventListener("hashchange",()=>{if(location.hash==="#profil")drawProfile();if(location.hash==="#font")drawFont()});
 drawFont();drawProfile();
+new MutationObserver(observeVisibleContent).observe(document.querySelector("main"),{childList:true,subtree:true});
 if(!user&&!LS.g("sn_seen",false)){LS.s("sn_seen",true);$("mLogin").classList.add("open")}
 (function(){
 if(document.getElementById("fgFontList"))return;

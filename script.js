@@ -201,7 +201,7 @@ $("lnOut").onclick=()=>{user=null;LS.r("sn_user");drawUser();$("mLogin").classLi
 
 drawList();drawFav();drawUser();
 const revealObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12}):null;
-function observeVisibleContent(){if(!revealObserver)return;document.querySelectorAll(".view.on > *, .view.on details, .view.on .gallery-card").forEach(el=>{if(!el.dataset.reveal){el.dataset.reveal="";revealObserver.observe(el)}})}
+function observeVisibleContent(){if(!revealObserver)return;document.querySelectorAll(".view.on > h1, .view.on > h2, .view.on > .lead, .view.on > .hint, .view.on > .letters, .view.on details, .view.on .gallery-card").forEach(el=>{if(!el.dataset.reveal){el.dataset.reveal="";revealObserver.observe(el)}})}
 function route(){const h=(location.hash||"#beranda").slice(1);const p=["beranda","generator","kombinasi","cek","zodiak","trending","favorit","tentang","kebijakan-privasi","kontak","v2Nm","font","profil"].includes(h)?h:"beranda";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===p));closeDrawer();document.querySelectorAll("nav a, #menu a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+p));if(p==="favorit")drawFav();window.scrollTo(0,0);observeVisibleContent()}
 addEventListener("hashchange",route);route();
 $("burger").onclick=openDrawer;
